@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="fr" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Atheen - Spiritual Tech</title>
+    
+    <meta name="apple-mobile-web-app-title" content="Atheen">
+    <meta name="application-name" content="Atheen">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#121212">
+
+    <!-- MANIFEST PWA STANDALONE -->
+    <link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"Atheen","short_name":"Atheen","display":"standalone","background_color":"#121212","theme_color":"#121212","icons":[{"src":"https://i.ibb.co/QvyQGsM3/atheen-icon.png","sizes":"512x512","type":"image/png"}]}'>
+
+    <link rel="apple-touch-icon" href="https://i.ibb.co/QvyQGsM3/atheen-icon.png">
+    <link rel="icon" type="image/png" href="https://i.ibb.co/QvyQGsM3/atheen-icon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', 
+            theme: {
+                extend: {
+                    colors: {
+                        ivoire: '#FCFAF5',
+                        sable: '#EBE5D9',
+                        emeraude: '#064E3B',
+                        or: '#C5A880',
+                        orGlow: '#E5C899',
+                        deepCharcoal: '#121212',
+                        charcoal: '#1A1A1A',
+                        borderDark: '#2A2A2A',
+                        textMain: '#2D3748',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], 
+                        oriental: ['Amiri', 'serif'],
+                        brand: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #E5E7EB; display: flex; justify-content: center; align-items: center; height: 100vh; height: 100dvh; overflow: hidden; margin: 0; transition: background-color 0.5s ease; }
+        .dark body { background-color: #000; }
+        
+        .app-container { 
+            width: 100%; max-width: 440px; height: 100dvh; max-height: 850px; position: relative; overflow: hidden; 
+            display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); 
+            transition: background-color 0.5s ease;
+        }
+
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5z' fill='%23064E3B' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+        }
+        .dark .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H20v-1.5z' fill='%23C5A880' fill-opacity='0.015' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .arch-card { border-radius: 1.5rem; background: linear-gradient(135deg, #064E3B 0%, #032e22 100%); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .quran-text { direction: rtl; transition: font-size 0.3s ease; }
+
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+        .view-enter { animation: fadeInScale 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        @keyframes tipFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .tip-enter { animation: tipFadeIn 0.5s ease forwards; }
+        
+        /* Audio Pulse */
+        @keyframes pulseAudio { 0% { transform: scale(0.95); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.5; } }
+        .audio-loading { animation: pulseAudio 1.5s infinite ease-in-out; color: #C5A880; }
+
+        /* Qibla Alignment Glow */
+        .qibla-aligned-line { background-color: #E5C899; box-shadow: 0 0 12px rgba(229, 200, 153, 0.6); }
+        .qibla-aligned-text { opacity: 1 !important; transform: translateY(0) !important; }
+
+        /* DHIKR PREMIUM UX CSS */
+        .btn-concave {
+            box-shadow: inset 5px 5px 10px rgba(0,0,0,0.05), inset -5px -5px 10px rgba(255,255,255,0.6), 0 10px 20px rgba(0,0,0,0.03);
+            background-color: #FCFAF5;
+        }
+        .dark .btn-concave {
+            box-shadow: inset 6px 6px 15px rgba(0,0,0,0.7), inset -6px -6px 15px rgba(255,255,255,0.04), 0 10px 30px rgba(0,0,0,0.5);
+            background: linear-gradient(145deg, #151515, #101010);
+        }
+        @keyframes dhikrRipple {
+            0% { transform: scale(1); opacity: 0.5; border-width: 2px; }
+            100% { transform: scale(1.4); opacity: 0; border-width: 0px; }
+        }
+        .ripple-active { animation: dhikrRipple 0.5s ease-out forwards; }
+        @keyframes tasbihComplete { 0% { transform: scale(1); } 50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(197, 168, 128, 0.6); } 100% { transform: scale(1); } }
+        .tasbih-celebrate { animation: tasbihComplete 0.8s ease-in-out; }
+
+        /* ===== QURAN LOADING OVERLAY ===== */
+        .quran-loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(252,250,245,0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .dark .quran-loading-overlay {
+            background: rgba(18,18,18,0.92);
+        }
+        .quran-loading-overlay.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        @keyframes spinDot {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spin-ring {
+            width: 36px; height: 36px;
+            border: 2px solid rgba(197,168,128,0.2);
+            border-top-color: #C5A880;
+            border-radius: 50%;
+            animation: spinDot 0.8s linear infinite;
+        }
+
+        /* ===== SETTINGS STICKY HEADER ===== */
+        .settings-sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(252,250,245,0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(235,229,217,0.8);
+            margin-bottom: 0.5rem;
+        }
+        .dark .settings-sticky-bar {
+            background: rgba(18,18,18,0.95);
+            border-bottom-color: rgba(42,42,42,0.8);
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        #toast {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #064E3B;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 200;
+            white-space: nowrap;
+        }
+        .dark #toast { background: #C5A880; color: #121212; }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ===== DHIKR PHRASE CAROUSEL ===== */
+        @keyframes phraseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .phrase-enter { animation: phraseIn 0.5s ease forwards; }
+
+        /* ===== SETTINGS CHANGE INDICATOR ===== */
+        .settings-changed-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #C5A880;
+            display: inline-block;
+            margin-left: 6px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .settings-changed-dot.visible { opacity: 1; }
+
+        /* ===== QIBLA 3D COMPASS ===== */
+        #compass-ring {
+            box-shadow:
+                inset 4px 4px 12px rgba(255,255,255,0.55),
+                inset -4px -4px 12px rgba(0,0,0,0.08),
+                0 8px 24px rgba(0,0,0,0.10),
+                0 2px 6px rgba(0,0,0,0.06);
+            background: linear-gradient(145deg, #ffffff 0%, #f0ece3 100%);
+        }
+        .dark #compass-ring {
+            box-shadow:
+                inset 6px 6px 16px rgba(0,0,0,0.7),
+                inset -6px -6px 16px rgba(255,255,255,0.04),
+                0 12px 32px rgba(0,0,0,0.5);
+            background: linear-gradient(145deg, #1e1e1e 0%, #141414 100%);
+        }
+
+        /* ===== QIBLA ALIGNMENT HALO ===== */
+        @keyframes qiblaHaloPulse {
+            0%   { transform: translate(-50%, -50%) scale(0.85); opacity: 0.55; }
+            50%  { transform: translate(-50%, -50%) scale(1.05); opacity: 0.25; }
+            100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.55; }
+        }
+        #qibla-halo {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 340px; height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(229,200,153,0.22) 0%, rgba(229,200,153,0.06) 50%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 1;
+        }
+        #qibla-halo.active {
+            opacity: 1;
+            animation: qiblaHaloPulse 2s ease-in-out infinite;
+        }
+
+        /* ===== MASQUAGE PWA INFAILLIBLE ===== */
+        @media all and (display-mode: standalone) {
+            #install-card {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-textMain dark:text-gray-300 antialiased font-light">
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+    <!-- DESKTOP WARNING MODAL -->
+    <div id="desktop-warning" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md hidden flex-col items-center justify-center p-6">
+        <div class="bg-ivoire dark:bg-charcoal rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl border border-sable dark:border-borderDark transform transition-transform scale-95" id="desktop-modal-card">
+            <i class="fa-solid fa-mobile-screen text-4xl text-or mb-5"></i>
+            <h3 data-i18n="desktop.title" class="text-2xl font-oriental text-emeraude dark:text-ivoire mb-3">Expérience Mobile</h3>
+            <p data-i18n="desktop.desc" class="text-sm text-gray-500 dark:text-gray-400 mb-8 leading-relaxed font-light">Cette application est conçue pour une utilisation optimale sur smartphone. La boussole (Qibla) requiert les capteurs d'un appareil mobile.</p>
+            <button onclick="closeDesktopWarning()" data-i18n="desktop.btn" class="w-full bg-emeraude dark:bg-or text-white dark:text-deepCharcoal py-3.5 rounded-xl text-[10px] uppercase tracking-[0.2em] font-semibold active:scale-[0.98] transition-transform">Compris</button>
+        </div>
+    </div>
+
+    <div class="app-container bg-ivoire dark:bg-deepCharcoal relative">
+        <div class="absolute inset-0 bg-pattern pointer-events-none z-0"></div>
+        
+        <!-- HEADER -->
+        <div class="pt-10 pb-4 px-6 flex justify-between items-center z-20 relative shrink-0">
+            <div class="flex items-center space-x-2.5">
+                <span class="font-brand italic text-2xl tracking-wide text-gray-900 dark:text-ivoire">Atheen.</span>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-400 text-xs">
+                <div class="flex items-center space-x-1.5 opacity-80">
+                    <i class="fa-solid fa-location-dot text-[9px] text-or"></i>
+                    <span id="location-name" data-i18n="settings.location_default" class="uppercase tracking-widest text-[9px] font-medium">Position...</span>
+                </div>
+                <button onclick="toggleDarkMode()" class="text-gray-400 hover:text-or transition-colors active:scale-95 duration-300">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+                <button onclick="openSettings()" class="text-gray-400 hover:text-gray-800 dark:hover:text-ivoire transition-colors active:scale-95 duration-300 relative">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                    <span id="settings-dot" class="settings-changed-dot absolute -top-0.5 -right-0.5"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== VUE 1 : ACCUEIL / SALAT ===== -->
+        <div id="view-home" class="flex-1 overflow-y-auto min-h-0 no-scrollbar pb-6 relative z-10 view-enter">
+            <header class="px-6 text-center mb-4">
+                <p id="gregorian-date" class="text-xs uppercase tracking-[0.2em] text-gray-500 font-medium">...</p>
+                <p id="hijri-date" class="font-oriental text-xl text-or mt-1">...</p>
+            </header>
+
+            <!-- Card Principale Condensée -->
+            <div class="px-6 mb-4">
+                <div class="arch-card text-white pt-4 pb-3 px-6 shadow-sm relative overflow-hidden border border-white/5">
+                    <div class="flex justify-between items-center relative z-10 mb-2">
+                        <p class="text-[10px] font-medium text-white/70 uppercase tracking-[0.2em] flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-orGlow rounded-full animate-pulse shadow-[0_0_8px_rgba(229,200,153,0.8)]"></span>
+                            <span data-i18n="home.current_prayer">Prière Actuelle</span>
+                            <span class="font-oriental text-[10px] opacity-80 ml-1">(الصلاة الحالية)</span>
+                        </p>
+                        <div class="bg-black/20 backdrop-blur-sm rounded px-2.5 py-1 border border-white/10">
+                            <p id="countdown" data-i18n="home.calculating" class="text-[10px] tracking-widest uppercase text-orGlow font-medium">Calcul...</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-baseline relative z-10 mt-1">
+                        <h2 id="next-prayer-name" class="text-5xl font-oriental text-or font-bold tracking-tight drop-shadow-md flex items-baseline">...</h2>
+                        <p id="next-prayer-time" class="text-5xl font-light text-white tracking-tight drop-shadow-md">--:--</p>
+                    </div>
+
+                    <div class="mt-4 h-[3px] bg-black/40 overflow-hidden relative z-10 rounded-full shadow-inner">
+                        <div id="prayer-progress-bar" class="h-full bg-gradient-to-r from-or to-orGlow transition-all duration-1000 rounded-full shadow-[0_0_10px_rgba(229,200,153,0.6)]" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 mb-5">
+                <div class="bg-white dark:bg-charcoal border border-sable dark:border-borderDark rounded-xl shadow-sm overflow-hidden" id="prayer-list">
+                </div>
+            </div>
+
+            <div id="install-card" class="px-6 mb-3">
+                <div class="bg-or/5 border border-or/20 rounded-xl px-5 py-4 flex items-start space-x-3 shadow-sm">
+                    <i class="fa-solid fa-arrow-up-from-bracket text-or mt-0.5"></i>
+                    <div>
+                        <p data-i18n="home.install_title" class="text-[9px] uppercase tracking-[0.2em] text-or font-semibold mb-1">Installation & Plein Écran</p>
+                        <p data-i18n="home.install_desc" class="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-light">
+                            Pour une expérience native et immersive, appuyez sur <strong class="font-medium text-gray-900 dark:text-ivoire">Partager</strong> puis "<strong class="font-medium text-gray-900 dark:text-ivoire">Sur l'écran d'accueil</strong>" <i class="fa-solid fa-plus-square mx-1 opacity-60"></i>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 mb-4">
+                <div class="bg-transparent border border-sable dark:border-borderDark rounded-xl px-5 py-4 flex items-start space-x-4">
+                    <div id="tip-icon" class="text-or text-xs mt-1 transition-all duration-500">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <p data-i18n="home.guide_title" class="text-[9px] uppercase tracking-[0.2em] text-gray-400 mb-1.5 font-medium">Guide & Fonctionnalités</p>
+                        <p id="tip-text" class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed font-light transition-opacity duration-500">...</p>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-4 space-x-1.5" id="tip-dots"></div>
+            </div>
+        </div>
+
+        <!-- ===== VUE 2 : CORAN ===== -->
+        <div id="view-quran" class="flex-1 min-h-0 hidden flex flex-col relative z-10 view-enter">
+            <div class="pb-4 px-6 z-10 flex items-center justify-between border-b border-sable dark:border-borderDark shrink-0">
+                <h2 class="font-oriental text-2xl text-emeraude dark:text-ivoire flex items-baseline">
+                    <span data-i18n="quran.title">Le Saint Coran</span> <span class="text-lg ml-2 text-or opacity-80">(القرآن الكريم)</span>
+                </h2>
+                <i class="fa-solid fa-book-open text-or opacity-80"></i>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto min-h-0 no-scrollbar pb-6 relative">
+                <!-- KHATM TRACKER -->
+                <div id="khatm-tracker" class="px-6 pt-5 pb-2 hidden">
+                    <div onclick="resumeReading()" class="bg-white dark:bg-charcoal border border-sable dark:border-borderDark rounded-xl p-5 flex items-center justify-between shadow-sm cursor-pointer active:scale-[0.98] transition-transform duration-300">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-or mb-2 font-semibold flex items-center">
+                                <i class="fa-solid fa-clock-rotate-left mr-2"></i> <span data-i18n="quran.resume">Reprendre la lecture</span>
+                            </p>
+                            <h3 id="resume-surah-name" class="text-base font-medium text-gray-800 dark:text-gray-200">...</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-sable dark:border-borderDark flex items-center justify-center bg-sable/20 dark:bg-deepCharcoal">
+                            <i class="fa-solid fa-play text-sm text-or ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="surah-list" class="px-6 py-4 space-y-3">
+                    <div data-i18n="quran.loading_surahs" class="text-center text-gray-500 text-base mt-10 animate-pulse font-light">Chargement des sourates...</div>
+                </div>
+            </div>
+
+            <!-- LECTEUR CORAN -->
+            <div id="surah-reader" class="absolute inset-0 bg-ivoire dark:bg-deepCharcoal z-40 hidden flex-col pt-5">
+                <!-- Loading overlay for surah changes -->
+                <div id="surah-loading-overlay" class="quran-loading-overlay">
+                    <div class="spin-ring"></div>
+                    <p class="text-[10px] uppercase tracking-widest text-or font-semibold" id="surah-loading-text">Chargement...</p>
+                </div>
+
+                <div class="pb-5 px-6 flex items-center justify-between border-b border-sable dark:border-borderDark shrink-0">
+                    <button onclick="closeSurah()" class="w-10 h-10 rounded-full border border-sable dark:border-borderDark flex items-center justify-center text-gray-500 active:bg-gray-100 dark:active:bg-charcoal transition-colors duration-300">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div class="text-center">
+                        <h2 id="reader-title-ar" class="font-oriental text-2xl text-emeraude dark:text-or">...</h2>
+                        <p id="reader-title-fr" class="text-[11px] text-gray-500 uppercase tracking-widest mt-1.5">...</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-1 bg-sable/30 dark:bg-charcoal/50 px-2 py-1.5 rounded-xl border border-sable dark:border-borderDark">
+                        <button onclick="changeFontSize(-2)" class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-600 dark:text-gray-400 active:bg-white dark:active:bg-deepCharcoal transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-minus text-sm"></i>
+                        </button>
+                        <span class="w-[1px] h-6 bg-gray-300 dark:bg-borderDark"></span>
+                        <button onclick="changeFontSize(2)" class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-600 dark:text-gray-400 active:bg-white dark:active:bg-deepCharcoal transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-3.5 bg-sable/20 dark:bg-charcoal/50 flex justify-center space-x-10 border-b border-sable dark:border-borderDark text-[11px] uppercase tracking-widest font-semibold shrink-0">
+                    <button onclick="setTranslation('fr')" id="btn-trans-fr" data-i18n="quran.fr_translation" class="text-gray-500 pb-1.5 border-b-2 border-transparent transition-all duration-300">Traduction</button>
+                    <button onclick="setTranslation('ph')" id="btn-trans-ph" data-i18n="quran.ph_translation" class="text-emeraude dark:text-or pb-1.5 border-b-2 border-emeraude dark:border-or transition-all duration-300">Phonétique</button>
+                </div>
+
+                <div id="audio-controller" class="px-6 py-5 flex items-center justify-between border-b border-sable dark:border-borderDark hidden shrink-0 z-50 bg-white/50 dark:bg-charcoal/50 backdrop-blur-sm">
+                    <audio id="quran-audio" preload="none"></audio>
+                    <button id="play-pause-btn" class="text-emeraude dark:text-or active:scale-90 transition-transform duration-300 flex items-center justify-center w-12 h-12">
+                        <i class="fa-solid fa-circle-play text-4xl" id="play-icon"></i>
+                    </button>
+                    <div class="flex-1 mx-6">
+                        <div class="flex justify-between items-end mb-2">
+                            <span id="audio-loading-text" data-i18n="quran.audio_loading" class="text-[10px] text-or uppercase tracking-widest opacity-0 transition-opacity duration-300 font-medium">Mise en cache...</span>
+                            <span id="audio-time" class="text-[10px] text-gray-500 uppercase tracking-widest">00:00</span>
+                        </div>
+                        <div class="h-1 w-full bg-gray-200 dark:bg-borderDark overflow-hidden relative rounded-full">
+                            <div id="audio-progress" class="absolute top-0 left-0 h-full bg-or w-0 transition-all duration-200"></div>
+                        </div>
+                    </div>
+                    <button id="stop-btn" class="text-gray-400 hover:text-gray-600 transition-colors w-10 h-10 flex items-center justify-end">
+                        <i class="fa-solid fa-stop text-lg"></i>
+                    </button>
+                </div>
+
+                <div id="reader-content" class="flex-1 overflow-y-auto min-h-0 px-6 py-8 pb-24 no-scrollbar">
+                    <div data-i18n="quran.loading_ayahs" class="text-center text-gray-500 text-base mt-10 animate-pulse font-light">Chargement des versets...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== VUE 3 : TASBIH / ADHKAR ===== -->
+        <div id="view-tasbih" class="flex-1 min-h-0 hidden flex-col relative z-10 view-enter pb-6">
+
+            <!-- Header compact -->
+            <div class="px-6 pt-5 pb-4 shrink-0 flex justify-between items-center relative z-10">
+                <h2 class="font-oriental text-3xl text-emeraude dark:text-ivoire flex items-baseline">
+                    <span data-i18n="tasbih.title">Dhikr</span> <span class="text-xl ml-2 text-or opacity-70">(ذكر)</span>
+                </h2>
+                <button id="toggle-sound-btn" onclick="toggleTasbihSound()" class="w-10 h-10 rounded-full border border-sable dark:border-borderDark flex items-center justify-center text-gray-500 active:bg-gray-100 dark:active:bg-charcoal transition-colors duration-300 shadow-sm">
+                    <i id="tasbih-sound-icon" class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Mode selector -->
+            <div class="px-6 shrink-0 flex justify-center mb-5 relative z-10">
+                <div class="flex space-x-0.5 bg-sable/30 dark:bg-charcoal/50 p-1 rounded-full border border-sable dark:border-borderDark w-full max-w-[230px]">
+                    <button onclick="setAdhkarMode('standard')" id="mode-standard" class="flex-1 py-1.5 text-[8px] uppercase tracking-wider rounded-full bg-white dark:bg-charcoal text-or shadow-sm transition-all font-semibold" data-i18n="tasbih.mode_standard">Après la Salat</button>
+                    <button onclick="setAdhkarMode('morning')" id="mode-morning" class="flex-1 py-1.5 text-[8px] uppercase tracking-wider rounded-full text-gray-500 transition-all font-medium" data-i18n="tasbih.mode_morning">Matin</button>
+                    <button onclick="setAdhkarMode('evening')" id="mode-evening" class="flex-1 py-1.5 text-[8px] uppercase tracking-wider rounded-full text-gray-500 transition-all font-medium" data-i18n="tasbih.mode_evening">Soir</button>
+                </div>
+            </div>
+
+            <!-- Dhikr phrase card — compact and beautiful -->
+            <div class="px-6 shrink-0 relative z-10">
+                <div class="bg-white/60 dark:bg-charcoal/60 border border-sable dark:border-borderDark rounded-2xl px-5 py-3 flex flex-col items-center shadow-sm backdrop-blur-sm">
+                    <p id="adhkar-text" class="text-center text-base text-gray-700 dark:text-gray-300 font-light leading-relaxed phrase-enter">
+                        SubhanAllah · Alhamdulillah · Allahu Akbar
+                    </p>
+                    <div class="flex items-center space-x-3 mt-2">
+                        <div class="h-px flex-1 bg-sable dark:bg-borderDark w-8"></div>
+                        <p class="text-[9px] uppercase tracking-[0.25em] text-or font-semibold"><span data-i18n="tasbih.target">Objectif</span> : <span id="adhkar-target">33</span></p>
+                        <div class="h-px flex-1 bg-sable dark:bg-borderDark w-8"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Central button zone (Parfaitement centré et descendu pour dégager le texte) -->
+            <div class="flex-1 flex flex-col items-center justify-center relative z-10 mt-8">
+                
+                <!-- Wrapper Relatif pour alignement PARFAIT du bouton, du glow et du ripple -->
+                <div class="relative flex items-center justify-center">
+                    
+                    <!-- Glow d'ambiance centré sur le bouton -->
+                    <div class="absolute w-[320px] h-[320px] rounded-full pointer-events-none z-0 transition-opacity duration-500 bg-[radial-gradient(circle,rgba(197,168,128,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(197,168,128,0.10)_0%,transparent_70%)]"></div>
+                    
+                    <!-- Ripple centré sur le bouton -->
+                    <div id="dhikr-ripple" class="absolute w-56 h-56 rounded-full border border-or opacity-0 pointer-events-none z-0"></div>
+
+                    <!-- Main button -->
+                    <div onclick="incrementTasbih()" class="relative w-56 h-56 rounded-full flex items-center justify-center cursor-pointer border border-sable dark:border-borderDark btn-concave active:scale-[0.97] transition-transform duration-75 z-10" id="main-tasbih-btn">
+                        
+                        <svg class="absolute inset-3 w-[calc(100%-24px)] h-[calc(100%-24px)] transform -rotate-90 pointer-events-none drop-shadow-[0_0_8px_rgba(197,168,128,0.5)]" viewBox="0 0 36 36">
+                            <path class="text-sable/30 dark:text-borderDark/50" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="1.2" />
+                            <path id="tasbih-progress-circle" class="text-or transition-all duration-300 ease-out" stroke-dasharray="100, 100" stroke-dashoffset="100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                        </svg>
+
+                        <!-- Counter + sub-info -->
+                        <div class="flex flex-col items-center select-none">
+                            <span id="tasbih-counter" class="text-6xl font-sans font-light text-emeraude dark:text-or transition-all duration-150">0</span>
+                            <span class="text-[9px] uppercase tracking-[0.2em] text-gray-400 dark:text-gray-600 mt-1 font-medium text-center">appuyer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session info row (Corrigé avec flex-1 pour un centrage parfait) -->
+                <div class="flex items-center justify-center w-full max-w-[320px] mt-8">
+                    <div class="flex-1 flex flex-col items-center">
+                        <span id="dhikr-cycles" class="text-xl font-light text-emeraude dark:text-or">0</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gray-400 font-medium text-center mt-1">cycles</span>
+                    </div>
+                    <div class="h-8 w-px bg-sable dark:bg-borderDark shrink-0"></div>
+                    <div class="flex-1 flex flex-col items-center">
+                        <span id="dhikr-total" class="text-xl font-light text-emeraude dark:text-or">0</span>
+                        <span class="text-[9px] uppercase tracking-widest text-gray-400 font-medium text-center mt-1">total</span>
+                    </div>
+                    <div class="h-8 w-px bg-sable dark:bg-borderDark shrink-0"></div>
+                    <button onclick="resetTasbih()" class="flex-1 flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 active:scale-90 transition-all">
+                        <i class="fa-solid fa-rotate-right text-lg"></i>
+                        <span data-i18n="tasbih.reset" class="text-[8px] uppercase tracking-widest font-medium text-center mt-1">Réinitialiser</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== VUE 4 : QIBLA ===== -->
+        <div id="view-qibla" class="flex-1 min-h-0 hidden flex flex-col items-center justify-center pb-8 px-6 relative z-10 view-enter">
+            <h2 class="font-oriental text-4xl text-emeraude dark:text-ivoire mb-3 flex items-baseline">
+                <span data-i18n="qibla.title">Qibla</span> <span class="text-3xl ml-3 text-or opacity-80">(القبلة)</span>
+            </h2>
+            <p id="qibla-info" data-i18n="qibla.align" class="text-gray-500 text-xs uppercase tracking-[0.2em] mb-14 text-center transition-colors duration-500 font-medium">Orientez votre appareil pour aligner la boussole avec la ligne dorée</p>
+            
+            <div class="relative w-80 h-80 flex items-center justify-center">
+                <div id="qibla-aligned-status" class="absolute -top-12 text-xs uppercase tracking-widest text-or font-bold opacity-0 transform translate-y-3 transition-all duration-500" data-i18n="qibla.aligned">Alignement Parfait vers la Kaaba</div>
+
+                <!-- Halo lumineux alignement -->
+                <div id="qibla-halo"></div>
+
+                <div class="absolute inset-0 rounded-full border border-sable/50 dark:border-borderDark/50 bg-transparent"></div>
+                
+                <div id="qibla-aim-line" class="absolute top-0 left-1/2 -translate-x-1/2 w-[3px] h-8 bg-sable dark:bg-borderDark z-20 rounded-full transition-all duration-500"></div>
+
+                <div id="compass-ring" class="absolute w-[88%] h-[88%] rounded-full border border-sable dark:border-borderDark flex items-center justify-center transition-transform ease-out">
+                    <div class="absolute inset-3 rounded-full border border-sable/50 dark:border-borderDark/50"></div>
+                    <div class="absolute top-3 w-full text-center text-or font-brand font-semibold text-base">N</div>
+                    <div class="absolute bottom-3 w-full text-center text-gray-500 font-medium text-xs">S</div>
+                    <div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium text-xs">W</div>
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium text-xs">E</div>
+                    
+                    <div id="qibla-pointer" class="absolute w-full h-full z-10 transition-transform duration-[150ms] ease-linear">
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                            <i class="fa-solid fa-kaaba text-3xl text-emeraude dark:text-or mb-2"></i>
+                            <div class="w-[2px] h-[5rem] bg-gradient-to-b from-emeraude dark:from-or to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-10 h-10 rounded-full bg-ivoire dark:bg-deepCharcoal border border-sable dark:border-borderDark flex items-center justify-center z-20 shadow-sm">
+                    <div class="w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500 transition-colors duration-500" id="qibla-center-dot"></div>
+                </div>
+            </div>
+            
+            <button id="start-compass-btn" class="mt-20 text-gray-600 border border-sable dark:border-borderDark px-8 py-3.5 rounded-xl text-xs uppercase tracking-[0.2em] font-semibold flex items-center space-x-3 active:bg-gray-100 dark:active:bg-charcoal transition-colors duration-300">
+                <i class="fa-solid fa-location-arrow"></i><span data-i18n="qibla.calibrate">Calibrer la boussole</span>
+            </button>
+        </div>
+
+        <!-- ===== VUE 5 : APPRENDRE ===== -->
+        <div id="view-learn" class="flex-1 min-h-0 hidden flex flex-col relative z-10 view-enter">
+            <div class="pb-5 px-6 z-10 flex items-center justify-between border-b border-sable dark:border-borderDark shrink-0">
+                <h2 class="font-oriental text-3xl text-emeraude dark:text-ivoire flex items-baseline">
+                    <span data-i18n="learn.title">Apprentissage</span> <span class="text-2xl ml-2 text-or opacity-80">(العلم)</span>
+                </h2>
+                <i class="fa-solid fa-graduation-cap text-xl text-or opacity-80"></i>
+            </div>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar pb-6">
+                <div class="px-6 pt-5 pb-3 flex space-x-3 shrink-0 overflow-x-auto no-scrollbar">
+                    <button onclick="selectLearnPrayer('Fajr', 'RnHkb5bt6XU')" id="learn-btn-Fajr" class="learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-emeraude dark:bg-ivoire text-white dark:text-deepCharcoal font-semibold">Fajr</button>
+                    <button onclick="selectLearnPrayer('Dhuhr', 'X2aJcTFbmUg')" id="learn-btn-Dhuhr" class="learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium">Dhuhr</button>
+                    <button onclick="selectLearnPrayer('Asr', 'fK_29jqmavA')" id="learn-btn-Asr" class="learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium">Asr</button>
+                    <button onclick="selectLearnPrayer('Maghrib', 'k_jycb-aBac')" id="learn-btn-Maghrib" class="learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium">Maghrib</button>
+                    <button onclick="selectLearnPrayer('Isha', 'EFY3DdTsvjQ')" id="learn-btn-Isha" class="learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium">Isha</button>
+                </div>
+
+                <div class="px-6 mt-3 space-y-5">
+                    <div class="w-full rounded-2xl overflow-hidden border border-sable dark:border-borderDark bg-black aspect-video shadow-md">
+                        <div id="youtube-player"></div>
+                    </div>
+                    <div class="bg-white dark:bg-charcoal rounded-2xl border border-sable dark:border-borderDark p-6 shadow-sm">
+                        <h3 id="learn-prayer-title" class="font-oriental text-2xl text-emeraude dark:text-or mb-2 flex items-baseline">
+                            Fajr <span class="font-oriental text-or ml-2 opacity-80">(الفجر)</span>
+                        </h3>
+                        <p id="learn-rakat-info" class="text-gray-600 dark:text-gray-400 text-base leading-relaxed font-light">
+                            La prière de l'aube (<strong>Fajr</strong>) comporte <strong>2 Rak'at</strong> obligatoires (Fard). Il est fortement recommandé (Sunnah) d'accomplir 2 Rak'at avant celles-ci.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-10 border-t border-sable dark:border-borderDark pt-8 px-6">
+                    <button onclick="toggle99Names()" class="w-full bg-white dark:bg-charcoal border border-sable dark:border-borderDark rounded-2xl p-5 flex justify-between items-center shadow-sm active:scale-[0.98] transition-transform">
+                        <h3 class="text-xs uppercase tracking-[0.1em] text-gray-700 dark:text-gray-300 font-bold flex items-center">
+                            <span data-i18n="learn.names_title">Les 99 Noms d'Allah</span> <span class="font-oriental text-or ml-2 text-lg font-normal">(أسماء الله الحسنى)</span>
+                        </h3>
+                        <i id="names-chevron" class="fa-solid fa-chevron-down text-gray-500 text-lg transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="names-container" class="hidden mt-5">
+                        <div id="names-grid" class="grid grid-cols-2 gap-4">
+                            <p class="text-center text-gray-500 text-sm col-span-2 animate-pulse font-light">Chargement...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MODAL REGLAGES (redesigned with sticky apply bar) ===== -->
+        <div id="settings-modal" class="absolute inset-0 bg-black/40 dark:bg-black/70 backdrop-blur-md z-[60] hidden flex-col justify-end">
+            <div class="bg-ivoire dark:bg-deepCharcoal rounded-t-[2rem] w-full shadow-2xl border-t border-sable dark:border-borderDark transform transition-transform translate-y-0 max-h-[92vh] flex flex-col">
+                
+                <!-- Sticky top bar with title + close + apply -->
+                <div class="settings-sticky-bar rounded-t-[2rem]">
+                    <h3 data-i18n="settings.title" class="font-oriental text-2xl text-emeraude dark:text-ivoire">Préférences</h3>
+                    <div class="flex items-center space-x-3">
+                        <!-- Sticky Apply Button -->
+                        <button onclick="saveSettings()" id="settings-apply-btn" class="bg-emeraude dark:bg-or text-white dark:text-deepCharcoal px-5 py-2.5 rounded-xl text-[10px] uppercase tracking-widest font-bold transition-all active:scale-[0.97] duration-200 flex items-center space-x-2">
+                            <i class="fa-solid fa-check text-xs"></i>
+                            <span data-i18n="settings.apply">Enregistrer</span>
+                        </button>
+                        <button onclick="closeSettings()" class="w-10 h-10 rounded-full border border-sable dark:border-borderDark flex items-center justify-center text-gray-500 hover:text-gray-900 dark:hover:text-ivoire transition-colors duration-300">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable content -->
+                <div class="overflow-y-auto no-scrollbar px-8 pt-4 pb-12 flex flex-col gap-5">
+
+                    <!-- LANGUE -->
+                    <div class="bg-white dark:bg-charcoal p-5 rounded-2xl border border-sable dark:border-borderDark shadow-sm">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-3 font-semibold"><i class="fa-solid fa-globe text-emeraude dark:text-or mr-2"></i> <span data-i18n="settings.language">Langue</span></p>
+                        <select id="lang-select" onchange="markSettingsChanged()" class="w-full p-3.5 rounded-xl border border-sable dark:border-borderDark text-base bg-transparent focus:outline-none text-gray-800 dark:text-gray-200 font-light cursor-pointer">
+                            <option value="en">English (Anglais)</option>
+                            <option value="ar">العربية (Arabe)</option>
+                            <option value="fr">Français</option>
+                            <option value="ur">اردو (Ourdou)</option>
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                            <option value="tr">Türkçe (Turc)</option>
+                        </select>
+                    </div>
+
+                    <!-- RECITATEUR -->
+                    <div class="bg-white dark:bg-charcoal p-5 rounded-2xl border border-sable dark:border-borderDark shadow-sm">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-3 font-semibold"><i class="fa-solid fa-microphone text-or mr-2"></i> <span data-i18n="settings.reciter">Récitateur Coran</span></p>
+                        <select id="reciter-select" onchange="markSettingsChanged()" class="w-full p-3.5 rounded-xl border border-sable dark:border-borderDark text-base bg-transparent focus:outline-none text-gray-800 dark:text-gray-200 font-light cursor-pointer">
+                            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+                            <option value="ar.abdulbasitmurattal">AbdulBaset AbdulSamad</option>
+                            <option value="ar.sudais">Abdur-Rahman as-Sudais</option>
+                        </select>
+                    </div>
+
+                    <!-- GPS -->
+                    <div class="bg-white dark:bg-charcoal p-5 rounded-2xl border border-sable dark:border-borderDark shadow-sm">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-3 font-semibold"><i class="fa-solid fa-location-crosshairs text-emeraude dark:text-or mr-2"></i> <span data-i18n="settings.gps">Coordonnées GPS</span></p>
+                        <div class="flex space-x-3">
+                            <input type="number" id="input-lat" onchange="markSettingsChanged()" data-i18n="settings.lat_placeholder" placeholder="Latitude" class="w-1/2 p-3.5 rounded-xl border border-sable dark:border-borderDark text-base bg-transparent focus:outline-none text-center text-gray-800 dark:text-gray-200 font-light" step="any">
+                            <input type="number" id="input-lng" onchange="markSettingsChanged()" data-i18n="settings.lng_placeholder" placeholder="Longitude" class="w-1/2 p-3.5 rounded-xl border border-sable dark:border-borderDark text-base bg-transparent focus:outline-none text-center text-gray-800 dark:text-gray-200 font-light" step="any">
+                        </div>
+                    </div>
+
+                    <!-- CALIBRAGE -->
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-3 ml-1 font-semibold"><i class="fa-solid fa-clock text-gray-500 mr-2"></i> <span data-i18n="settings.tuning">Ajustement manuel (Minutes)</span></p>
+                        <div class="bg-white dark:bg-charcoal border border-sable dark:border-borderDark rounded-2xl overflow-hidden shadow-sm" id="settings-list"></div>
+                    </div>
+
+                    <!-- Bottom apply (secondary, for scroll comfort) -->
+                    <button onclick="saveSettings()" class="w-full bg-emeraude dark:bg-ivoire text-white dark:text-deepCharcoal py-4 rounded-xl text-sm uppercase tracking-widest font-bold transition-colors active:scale-[0.98] duration-300 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span data-i18n="settings.apply">Enregistrer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVBAR -->
+        <nav class="w-full bg-white dark:bg-deepCharcoal border-t border-sable dark:border-borderDark pb-safe z-50 shrink-0 mt-auto">
+            <div class="flex justify-around items-center py-3 px-1">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn text-emeraude dark:text-or flex flex-col items-center justify-center gap-1.5 w-1/5 pt-1">
+                    <i class="fa-solid fa-mosque text-2xl nav-icon transition-transform duration-300"></i>
+                    <span data-i18n="nav.salat" class="text-[10px] uppercase tracking-widest font-semibold opacity-100 nav-text transition-opacity duration-300">Salat</span>
+                </button>
+                <button onclick="switchTab('quran')" id="nav-quran" class="nav-btn text-gray-400 flex flex-col items-center justify-center gap-1.5 w-1/5 pt-1">
+                    <i class="fa-solid fa-book-open text-2xl nav-icon transition-transform duration-300"></i>
+                    <span data-i18n="nav.quran" class="text-[10px] uppercase tracking-widest font-semibold opacity-0 nav-text transition-opacity duration-300">Coran</span>
+                </button>
+                <button onclick="switchTab('tasbih')" id="nav-tasbih" class="nav-btn text-gray-400 flex flex-col items-center justify-center gap-1.5 w-1/5 pt-1">
+                    <i class="fa-solid fa-circle-dot text-2xl nav-icon transition-transform duration-300"></i>
+                    <span data-i18n="nav.dhikr" class="text-[10px] uppercase tracking-widest font-semibold opacity-0 nav-text transition-opacity duration-300">Dhikr</span>
+                </button>
+                <button onclick="switchTab('qibla')" id="nav-qibla" class="nav-btn text-gray-400 flex flex-col items-center justify-center gap-1.5 w-1/5 pt-1">
+                    <i class="fa-solid fa-compass text-2xl nav-icon transition-transform duration-300"></i>
+                    <span data-i18n="nav.qibla" class="text-[10px] uppercase tracking-widest font-semibold opacity-0 nav-text transition-opacity duration-300">Qibla</span>
+                </button>
+                <button onclick="switchTab('learn')" id="nav-learn" class="nav-btn text-gray-400 flex flex-col items-center justify-center gap-1.5 w-1/5 pt-1">
+                    <i class="fa-solid fa-graduation-cap text-2xl nav-icon transition-transform duration-300"></i>
+                    <span data-i18n="nav.learn" class="text-[10px] uppercase tracking-widest font-semibold opacity-0 nav-text transition-opacity duration-300">Apprendre</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // --- DATA & CACHE GLOBALES ---
+        let currentLang = localStorage.getItem('atheen_lang') || 'fr';
+        let translations = {};
+        
+        let tuneOffsets = JSON.parse(localStorage.getItem('atheen_offsets')) || { Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 8 };
+        let currentLat = parseFloat(localStorage.getItem('atheen_lat')) || 48.8566; 
+        let currentLng = parseFloat(localStorage.getItem('atheen_lng')) || 2.3522;
+        let selectedReciter = localStorage.getItem('atheen_reciter') || 'ar.alafasy';
+        let quranFontSize = 36; 
+        let quranDisplayMode = 'ph'; 
+        let cachedQuranData = null; 
+        let timings = {};
+        
+        const basePrayers = [ 
+            { id: 'Fajr', ar: 'الفجر' }, 
+            { id: 'Dhuhr', ar: 'الظهر' }, 
+            { id: 'Asr', ar: 'العصر' }, 
+            { id: 'Maghrib', ar: 'المغرب' }, 
+            { id: 'Isha', ar: 'العشاء' } 
+        ];
+
+        // --- TOAST ---
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        // --- SETTINGS CHANGED INDICATOR ---
+        function markSettingsChanged() {
+            document.getElementById('settings-dot').classList.add('visible');
+        }
+
+        // --- TRANSLATIONS ---
+        const translationsData = {
+          "fr": { 
+              "desktop": { "title": "Expérience Mobile", "desc": "Cette application est conçue pour une utilisation optimale sur smartphone. La boussole (Qibla) requiert les capteurs d'un appareil mobile.", "btn": "Compris" },
+              "nav": { "salat": "Salat", "quran": "Coran", "dhikr": "Dhikr", "qibla": "Qibla", "learn": "Apprendre" }, 
+              "home": { "current_prayer": "Prière en cours", "calculating": "Calcul des horaires...", "install_title": "Installation & Plein Écran", "install_desc": "Pour une expérience native et immersive, appuyez sur <strong class=\"font-medium text-gray-900 dark:text-ivoire\">Partager</strong> puis \"<strong class=\"font-medium text-gray-900 dark:text-ivoire\">Sur l'écran d'accueil</strong>\".", "guide_title": "Guide Spirituel & Fonctionnalités" }, 
+              "quran": { "title": "Le Saint Coran", "fr_translation": "Traduction", "ph_translation": "Phonétique", "loading_surahs": "Chargement des sourates...", "loading_ayahs": "Chargement des versets...", "bismillah": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux", "resume": "Reprendre la lecture", "audio_loading": "Mise en cache..." }, 
+              "tasbih": { "title": "Dhikr", "subtitle": "Contemplation Spirituelle", "quote": "\"Celui qui récite 33 fois SubhanAllah, Alhamdulillah, et Allahu Akbar après chaque prière...\"", "target": "Objectif", "reset": "Réinitialiser", "mode_standard": "Après la Salat", "mode_morning": "Matin", "mode_evening": "Soir" }, 
+              "qibla": { "title": "Qibla", "align": "Orientez votre appareil pour aligner la boussole avec la ligne dorée", "calibrate": "Calibrer la boussole", "aligned": "Alignement Parfait vers la Kaaba" }, 
+              "learn": { "title": "Apprentissage", "rakat_fajr": "La prière de l'aube (<strong>Fajr</strong>) comporte <strong>2 Rak'at</strong> obligatoires (Fard). Il est fortement recommandé (Sunnah) d'accomplir 2 Rak'at avant celles-ci.", "rakat_dhuhr": "La prière du midi (<strong>Dhuhr</strong>) comporte <strong>4 Rak'at</strong> obligatoires (Fard).", "rakat_asr": "La prière de l'après-midi (<strong>'Asr</strong>) comporte <strong>4 Rak'at</strong> obligatoires (Fard).", "rakat_maghrib": "La prière du coucher du soleil (<strong>Maghrib</strong>) comporte <strong>3 Rak'at</strong> obligatoires (Fard).", "rakat_isha": "La prière de la nuit (<strong>'Isha</strong>) comporte <strong>4 Rak'at</strong> obligatoires (Fard).", "names_title": "Les 99 Noms d'Allah" }, 
+              "settings": { "title": "Préférences", "language": "Langue", "reciter": "Récitateur Coran", "gps": "Coordonnées GPS", "lat_placeholder": "Latitude", "lng_placeholder": "Longitude", "tuning": "Ajustement manuel (Minutes)", "apply": "Enregistrer", "calibrating": "Mise à jour...", "location_default": "Position inconnue" }, 
+              "prayers": { "Fajr": "Fajr", "Dhuhr": "Dhuhr", "Asr": "'Asr", "Maghrib": "Maghrib", "Isha": "'Isha" }, 
+              "tips": [ 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📌 INSTALLATION OPTIMALE</span> Ajoutez l'application sur votre écran d'accueil pour profiter d'une interface en plein écran, sans distractions.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🌍 100% HORS-LIGNE</span> Vos horaires de prière, le texte du Coran et le Dhikr restent accessibles à tout instant, même sans connexion internet.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📿 DHIKR INTELLIGENT</span> Le chapelet interactif vibre à chaque invocation et émet une vibration prolongée à la fin de chaque cycle pour faciliter votre recueillement.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🕋 QIBLA DE PRÉCISION</span> Tournez votre appareil jusqu'à illuminer la ligne dorée. Une double vibration confirmera que vous êtes parfaitement aligné vers la Kaaba.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📖 CORAN ADAPTABLE</span> Ajustez la taille du texte sacré et basculez instantanément entre la traduction et la lecture phonétique." 
+              ] 
+          },
+          "en": { 
+              "desktop": { "title": "Mobile Experience", "desc": "This application is designed for optimal use on smartphones. The Qibla compass requires mobile device sensors.", "btn": "Understood" },
+              "nav": { "salat": "Salat", "quran": "Quran", "dhikr": "Dhikr", "qibla": "Qibla", "learn": "Learn" }, 
+              "home": { "current_prayer": "Current Prayer", "calculating": "Calculating timings...", "install_title": "Install & Full Screen", "install_desc": "For a native and immersive experience, tap <strong class=\"font-medium text-gray-900 dark:text-ivoire\">Share</strong> then \"<strong class=\"font-medium text-gray-900 dark:text-ivoire\">Add to Home Screen</strong>\".", "guide_title": "Spiritual Guide & Features" }, 
+              "quran": { "title": "The Holy Quran", "fr_translation": "Translation", "ph_translation": "Phonetic", "loading_surahs": "Loading Surahs...", "loading_ayahs": "Loading verses...", "bismillah": "In the name of Allah, the Entirely Merciful, the Especially Merciful", "resume": "Resume reading", "audio_loading": "Buffering audio..." }, 
+              "tasbih": { "title": "Dhikr", "subtitle": "Spiritual Contemplation", "quote": "\"Whoever recites SubhanAllah 33 times...\"", "target": "Target", "reset": "Reset", "mode_standard": "After Salat", "mode_morning": "Morning", "mode_evening": "Evening" }, 
+              "qibla": { "title": "Qibla", "align": "Rotate your device to align the compass with the gold line", "calibrate": "Calibrate compass", "aligned": "Perfect Alignment to the Kaaba" }, 
+              "learn": { "title": "Knowledge", "rakat_fajr": "The Dawn prayer (<strong>Fajr</strong>) consists of <strong>2 obligatory Rak'at</strong> (Fard). It is highly recommended (Sunnah) to perform 2 Rak'at before them.", "rakat_dhuhr": "The Noon prayer (<strong>Dhuhr</strong>) consists of <strong>4 obligatory Rak'at</strong> (Fard).", "rakat_asr": "The Afternoon prayer (<strong>'Asr</strong>) consists of <strong>4 obligatory Rak'at</strong> (Fard).", "rakat_maghrib": "The Sunset prayer (<strong>Maghrib</strong>) consists of <strong>3 obligatory Rak'at</strong> (Fard).", "rakat_isha": "The Night prayer (<strong>'Isha</strong>) consists of <strong>4 obligatory Rak'at</strong> (Fard).", "names_title": "The 99 Names of Allah" }, 
+              "settings": { "title": "Preferences", "language": "Language", "reciter": "Quran Reciter", "gps": "GPS Coordinates", "lat_placeholder": "Latitude", "lng_placeholder": "Longitude", "tuning": "Manual Adjustment (Minutes)", "apply": "Save", "calibrating": "Updating...", "location_default": "Unknown Location" }, 
+              "prayers": { "Fajr": "Fajr", "Dhuhr": "Dhuhr", "Asr": "'Asr", "Maghrib": "Maghrib", "Isha": "'Isha" }, 
+              "tips": [ 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📌 OPTIMAL INSTALLATION</span> Add the application to your home screen to enjoy a distraction-free, full-screen interface.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🌍 100% OFFLINE</span> Your prayer timings, the Quran text, and Dhikr remain accessible at all times, even without an internet connection.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📿 SMART DHIKR</span> The interactive rosary vibrates with each invocation and gives a prolonged vibration at the end of each cycle to aid your contemplation.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🕋 PRECISION QIBLA</span> Rotate your device until the golden line illuminates. A double vibration will confirm you are perfectly aligned towards the Kaaba.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📖 ADAPTABLE QURAN</span> Adjust the text size and instantly switch between translation and phonetic reading." 
+              ] 
+          },
+          "ar": { 
+              "desktop": { "title": "تجربة الهاتف المحمول", "desc": "تم تصميم هذا التطبيق للاستخدام الأمثل على الهواتف الذكية. تتطلب بوصلة القبلة مستشعرات الجهاز المحمول.", "btn": "مفهوم" },
+              "nav": { "salat": "الصلاة", "quran": "القرآن", "dhikr": "الذكر", "qibla": "القبلة", "learn": "التعلم" }, 
+              "home": { "current_prayer": "الصلاة الحالية", "calculating": "جاري حساب الأوقات...", "install_title": "التثبيت والشاشة الكاملة", "install_desc": "لتجربة أفضل، اضغط على <strong class=\"font-medium text-gray-900 dark:text-ivoire\">مشاركة</strong> ثم \"<strong class=\"font-medium text-gray-900 dark:text-ivoire\">إضافة إلى الشاشة الرئيسية</strong>\".", "guide_title": "الدليل الروحي والميزات" }, 
+              "quran": { "title": "القرآن الكريم", "fr_translation": "الترجمة", "ph_translation": "الصوتيات", "loading_surahs": "جاري تحميل السور...", "loading_ayahs": "جاري تحميل الآيات...", "bismillah": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", "resume": "متابعة القراءة", "audio_loading": "جاري التخزين المؤقت..." }, 
+              "tasbih": { "title": "الذكر", "subtitle": "تأمل روحي", "quote": "\"من سبح الله في دبر كل صلاة ثلاثا وثلاثين...\"", "target": "الهدف", "reset": "إعادة تعيين", "mode_standard": "بعد الصلاة", "mode_morning": "أذكار الصباح", "mode_evening": "أذكار المساء" }, 
+              "qibla": { "title": "القبلة", "align": "قم بتدوير جهازك لمحاذاة البوصلة مع الخط الذهبي", "calibrate": "معايرة البوصلة", "aligned": "محاذاة دقيقة نحو الكعبة" }, 
+              "learn": { "title": "العلم", "rakat_fajr": "صلاة <strong>الفجر</strong> تتكون من <strong>ركعتين</strong> مفروضتين، ويُسن أداء ركعتين قبلها (سنة الفجر).", "rakat_dhuhr": "صلاة <strong>الظهر</strong> تتكون من <strong>4 ركعات</strong> مفروضة.", "rakat_asr": "صلاة <strong>العصر</strong> تتكون من <strong>4 ركعات</strong> مفروضة.", "rakat_maghrib": "صلاة <strong>المغرب</strong> تتكون من <strong>3 ركعات</strong> مفروضة.", "rakat_isha": "صلاة <strong>العشاء</strong> تتكون من <strong>4 ركعات</strong> مفروضة.", "names_title": "أسماء الله الحسنى" }, 
+              "settings": { "title": "الإعدادات", "language": "اللغة (Language)", "reciter": "القارئ", "gps": "إحداثيات GPS", "lat_placeholder": "خط العرض", "lng_placeholder": "خط الطول", "tuning": "تعديل يدوي (بالدقائق)", "apply": "حفظ", "calibrating": "جاري التحديث...", "location_default": "موقع غير معروف" }, 
+              "prayers": { "Fajr": "الفجر", "Dhuhr": "الظهر", "Asr": "العصر", "Maghrib": "المغرب", "Isha": "العشاء" }, 
+              "tips": [ 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📌 التثبيت الأمثل</span> أضف التطبيق إلى شاشتك الرئيسية للاستمتاع بواجهة كاملة الشاشة.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🌍 100% بدون إنترنت</span> تبقى أوقات الصلاة والقرآن والأذكار متاحة في أي وقت، حتى بدون اتصال بالإنترنت.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>📿 المسبحة الذكية</span> تهتز المسبحة التفاعلية مع كل تسبيحة، وتعطي اهتزازاً طويلاً في نهاية كل دورة لمساعدتك على الخشوع.", 
+                  "<span style='font-size: 13px; font-weight: bold; color: #C5A880; display: block; margin-bottom: 6px;'>🕋 قبلة دقيقة</span> قم بتدوير جهازك حتى يضيء الخط الذهبي. سيؤكد اهتزاز مزدوج أنك في الاتجاه الصحيح نحو الكعبة." 
+              ] 
+          }
+        };
+
+        function loadTranslations(lang) {
+            translations = translationsData[lang] || translationsData['en'];
+            document.documentElement.lang = lang;
+            if(document.getElementById('lang-select')) document.getElementById('lang-select').value = lang;
+            applyTranslations();
+            updateAdhkarUI();
+        }
+
+        function t(key) { return key.split('.').reduce((obj, i) => (obj ? obj[i] : null), translations) || key; }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) el.placeholder = t(key);
+                else el.innerHTML = t(key);
+            });
+            if (Object.keys(timings).length > 0) { renderPrayerList(); updateNextPrayer(); }
+            if (typeof renderTip === 'function') renderTip(currentTip);
+            updateKhatmCard(); 
+        }
+
+        // --- DESKTOP DETECTION ---
+        function checkDesktopWarning() {
+            if (window.innerWidth > 768 && !localStorage.getItem('atheen_desktop_warned')) {
+                const modal = document.getElementById('desktop-warning');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    document.getElementById('desktop-modal-card').classList.remove('scale-95');
+                    document.getElementById('desktop-modal-card').classList.add('scale-100');
+                }, 10);
+            }
+        }
+        function closeDesktopWarning() {
+            localStorage.setItem('atheen_desktop_warned', 'true');
+            const modal = document.getElementById('desktop-warning');
+            document.getElementById('desktop-modal-card').classList.remove('scale-100');
+            document.getElementById('desktop-modal-card').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- PWA STANDALONE CHECK ---
+        function checkStandalone() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || ('standalone' in window.navigator && window.navigator.standalone) || document.referrer.includes('android-app://');
+            if (isStandalone) {
+                const installCard = document.getElementById('install-card');
+                if (installCard) installCard.remove(); // Suppression totale et définitive du DOM
+            }
+        }
+
+        // --- DARK MODE ---
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) { html.classList.remove('dark'); localStorage.setItem('theme', 'light'); document.getElementById('theme-icon').classList.replace('fa-sun', 'fa-moon'); } 
+            else { html.classList.add('dark'); localStorage.setItem('theme', 'dark'); document.getElementById('theme-icon').classList.replace('fa-moon', 'fa-sun'); }
+        }
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.classList.add('dark'); document.getElementById('theme-icon').classList.replace('fa-moon', 'fa-sun'); }
+
+        // --- TASBIH / ADHKAR LOGIC ---
+        let tasbihCount = 0;
+        let tasbihTotal = 0;
+        let tasbihCycles = 0;
+        let currentAdhkarMode = 'standard';
+        let adhkarTarget = 33;
+        let audioCtx = null;
+        let isTasbihSoundEnabled = localStorage.getItem('atheen_sound') !== 'false';
+        
+        function toggleTasbihSound() {
+            isTasbihSoundEnabled = !isTasbihSoundEnabled;
+            localStorage.setItem('atheen_sound', isTasbihSoundEnabled);
+            const icon = document.getElementById('tasbih-sound-icon');
+            if (isTasbihSoundEnabled) {
+                icon.classList.replace('fa-volume-xmark', 'fa-volume-high');
+                initAudioCtx(); playClickSound(); // Débloque le son sur iOS
+            } else {
+                icon.classList.replace('fa-volume-high', 'fa-volume-xmark');
+            }
+        }
+
+        function setAdhkarMode(mode) {
+            currentAdhkarMode = mode;
+            ['standard', 'morning', 'evening'].forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (m === mode) { btn.classList.add('bg-white', 'dark:bg-charcoal', 'text-or', 'shadow-sm'); btn.classList.remove('text-gray-400'); } 
+                else { btn.classList.remove('bg-white', 'dark:bg-charcoal', 'text-or', 'shadow-sm'); btn.classList.add('text-gray-400'); }
+            });
+            updateAdhkarUI();
+            resetTasbih();
+        }
+
+        function updateAdhkarUI() {
+            const adhkarDB = {
+                standard: { text: "SubhanAllah · Alhamdulillah · Allahu Akbar", target: 33 },
+                morning: { text: "SubhanAllahi wa bihamdihi <span class='font-oriental text-xl ml-2 text-or opacity-80'>(سبحان الله وبحمده)</span>", target: 100 },
+                evening: { text: "Astaghfirullah <span class='font-oriental text-xl ml-2 text-or opacity-80'>(أستغفر الله)</span>", target: 100 }
+            };
+            const data = adhkarDB[currentAdhkarMode];
+            const textEl = document.getElementById('adhkar-text');
+            textEl.classList.remove('phrase-enter');
+            void textEl.offsetWidth;
+            textEl.innerHTML = data.text;
+            textEl.classList.add('phrase-enter');
+            document.getElementById('adhkar-target').innerText = data.target;
+            adhkarTarget = data.target;
+            document.getElementById('tasbih-progress-circle').style.strokeDashoffset = 100;
+        }
+
+        function initAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playClickSound() {
+            if (!isTasbihSoundEnabled) return;
+            try {
+                initAudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle'; // Son de "perle de bois" (plus organique)
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime); 
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05);
+                gain.gain.setValueAtTime(1, audioCtx.currentTime); 
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+            } catch(e) { console.warn("Erreur audio:", e); }
+        }
+
+        function incrementTasbih() {
+            tasbihCount++;
+            tasbihTotal++;
+            document.getElementById('tasbih-counter').innerText = tasbihCount;
+            document.getElementById('dhikr-total').innerText = tasbihTotal;
+
+            const btn = document.getElementById('main-tasbih-btn');
+            btn.style.transform = 'scale(0.96)'; setTimeout(() => { btn.style.transform = 'scale(1)'; }, 100);
+
+            const ripple = document.getElementById('dhikr-ripple');
+            ripple.classList.remove('ripple-active');
+            void ripple.offsetWidth;
+            ripple.classList.add('ripple-active');
+
+            playClickSound(); if (navigator.vibrate) navigator.vibrate(10);
+
+            const circle = document.getElementById('tasbih-progress-circle');
+            const pct = Math.min(100, (tasbihCount / adhkarTarget) * 100);
+            circle.style.strokeDashoffset = 100 - pct;
+
+            if (tasbihCount === adhkarTarget || (currentAdhkarMode === 'standard' && tasbihCount % 33 === 0)) {
+                if (navigator.vibrate) navigator.vibrate([40, 20, 40]);
+                document.getElementById('tasbih-counter').classList.add('tasbih-celebrate');
+                setTimeout(() => { document.getElementById('tasbih-counter').classList.remove('tasbih-celebrate'); }, 800);
+                // cycle complete
+                if (tasbihCount >= adhkarTarget) {
+                    tasbihCycles++;
+                    tasbihCount = 0;
+                    document.getElementById('tasbih-counter').innerText = 0;
+                    document.getElementById('dhikr-cycles').innerText = tasbihCycles;
+                    document.getElementById('tasbih-progress-circle').style.strokeDashoffset = 100;
+                    showToast('✓ Cycle complété');
+                }
+            }
+        }
+
+        function resetTasbih() { 
+            tasbihCount = 0; tasbihTotal = 0; tasbihCycles = 0;
+            document.getElementById('tasbih-counter').innerText = 0; 
+            document.getElementById('dhikr-total').innerText = 0;
+            document.getElementById('dhikr-cycles').innerText = 0;
+            document.getElementById('tasbih-progress-circle').style.strokeDashoffset = 100;
+            if (navigator.vibrate) navigator.vibrate([20, 20, 20]); 
+        }
+
+        // --- KHATM TRACKER ---
+        function updateKhatmCard() {
+            const lastSurah = JSON.parse(localStorage.getItem('atheen_last_surah'));
+            const tracker = document.getElementById('khatm-tracker');
+            if (lastSurah && lastSurah.number) {
+                tracker.classList.remove('hidden');
+                document.getElementById('resume-surah-name').innerHTML = `${lastSurah.nameFr} <span class="font-oriental text-base ml-1.5 opacity-70">(${lastSurah.nameAr})</span>`;
+            } else {
+                tracker.classList.add('hidden');
+            }
+        }
+
+        function resumeReading() {
+            const lastSurah = JSON.parse(localStorage.getItem('atheen_last_surah'));
+            if (lastSurah) openSurah(lastSurah.number, lastSurah.nameFr, lastSurah.nameAr);
+        }
+
+        // --- REGLAGES ---
+        function openSettings() {
+            document.getElementById('settings-modal').classList.remove('hidden'); document.getElementById('settings-modal').classList.add('flex');
+            document.getElementById('input-lat').value = currentLat; document.getElementById('input-lng').value = currentLng; document.getElementById('reciter-select').value = selectedReciter;
+            document.getElementById('lang-select').value = currentLang;
+            document.getElementById('settings-dot').classList.remove('visible');
+            const list = document.getElementById('settings-list'); list.innerHTML = '';
+            basePrayers.forEach((p, index) => {
+                const isLast = index === basePrayers.length - 1;
+                const row = document.createElement('div'); row.className = `flex justify-between items-center p-4 ${!isLast ? 'border-b border-sable dark:border-borderDark' : ''}`;
+                row.innerHTML = `
+                    <span class="font-medium text-gray-700 dark:text-gray-300 text-base flex items-center">${t(`prayers.${p.id}`)} <span class="font-oriental text-lg ml-2 opacity-60">(${p.ar})</span></span>
+                    <div class="flex items-center space-x-5">
+                        <button onclick="changeOffset('${p.id}', -1)" class="w-10 h-10 rounded-lg border border-sable dark:border-borderDark text-gray-400 flex items-center justify-center active:bg-gray-100 dark:active:bg-deepCharcoal transition-colors"><i class="fa-solid fa-minus text-sm"></i></button>
+                        <span id="offset-${p.id}" class="w-8 text-center font-light text-xl text-emeraude dark:text-or">${tuneOffsets[p.id] > 0 ? '+'+tuneOffsets[p.id] : tuneOffsets[p.id]}</span>
+                        <button onclick="changeOffset('${p.id}', 1)" class="w-10 h-10 rounded-lg border border-sable dark:border-borderDark text-gray-400 flex items-center justify-center active:bg-gray-100 dark:active:bg-deepCharcoal transition-colors"><i class="fa-solid fa-plus text-sm"></i></button>
+                    </div>`;
+                list.appendChild(row);
+            });
+        }
+        function closeSettings() { document.getElementById('settings-modal').classList.add('hidden'); document.getElementById('settings-modal').classList.remove('flex'); }
+        function changeOffset(id, delta) { tuneOffsets[id] += delta; document.getElementById(`offset-${id}`).innerText = tuneOffsets[id] > 0 ? `+${tuneOffsets[id]}` : tuneOffsets[id]; markSettingsChanged(); }
+
+        async function saveSettings() {
+            const latInput = parseFloat(document.getElementById('input-lat').value); const lngInput = parseFloat(document.getElementById('input-lng').value);
+            if (!isNaN(latInput) && !isNaN(lngInput)) { currentLat = latInput; currentLng = lngInput; }
+            selectedReciter = document.getElementById('reciter-select').value;
+            
+            const selectedLang = document.getElementById('lang-select').value;
+            if (selectedLang !== currentLang) { currentLang = selectedLang; localStorage.setItem('atheen_lang', currentLang); loadTranslations(currentLang); }
+
+            localStorage.setItem('atheen_lat', currentLat); localStorage.setItem('atheen_lng', currentLng);
+            localStorage.setItem('atheen_offsets', JSON.stringify(tuneOffsets)); localStorage.setItem('atheen_reciter', selectedReciter);
+            
+            // Visual feedback on the button
+            const btn = document.getElementById('settings-apply-btn');
+            btn.innerHTML = '<i class="fa-solid fa-check text-xs"></i><span>Sauvegardé !</span>';
+            btn.style.opacity = '0.7';
+            document.getElementById('settings-dot').classList.remove('visible');
+            
+            setTimeout(() => {
+                btn.innerHTML = `<i class="fa-solid fa-check text-xs"></i><span>${t('settings.apply')}</span>`;
+                btn.style.opacity = '1';
+            }, 1200);
+            
+            closeSettings();
+            showToast('✓ Préférences sauvegardées');
+            document.getElementById('location-name').innerText = t('settings.calibrating');
+            document.getElementById('prayer-list').innerHTML = `<p class="text-center text-gray-400 text-sm animate-pulse py-4">${t('home.calculating')}</p>`;
+            fetchCityName(currentLat, currentLng); calculateQibla(currentLat, currentLng); await fetchPrayerTimes(currentLat, currentLng);
+        }
+
+        // --- INIT APP ---
+        async function initApp() {
+            loadTranslations(currentLang);
+            updateKhatmCard();
+            checkDesktopWarning();
+            checkStandalone();
+            
+            const soundIcon = document.getElementById('tasbih-sound-icon');
+            if (soundIcon && !isTasbihSoundEnabled) {
+                soundIcon.classList.replace('fa-volume-high', 'fa-volume-xmark');
+            }
+
+            const cachedTimings = localStorage.getItem('atheen_timings'); const cachedDate = localStorage.getItem('atheen_date_greg'); const cachedHijri = localStorage.getItem('atheen_date_hijri'); const cachedLoc = localStorage.getItem('atheen_loc_name');
+            if (cachedTimings) {
+                timings = JSON.parse(cachedTimings);
+                if(cachedDate) document.getElementById('gregorian-date').innerText = cachedDate;
+                if(cachedHijri) document.getElementById('hijri-date').innerText = cachedHijri;
+                if(cachedLoc) document.getElementById('location-name').innerText = cachedLoc;
+                renderPrayerList(); updateNextPrayer(); updateProgressBar();
+            }
+            if (localStorage.getItem('atheen_lat')) { fetchCityName(currentLat, currentLng); calculateQibla(currentLat, currentLng); fetchPrayerTimes(currentLat, currentLng); } 
+            else {
+                if ("geolocation" in navigator) { navigator.geolocation.getCurrentPosition(
+                        pos => { currentLat = pos.coords.latitude; currentLng = pos.coords.longitude; fetchCityName(currentLat, currentLng); calculateQibla(currentLat, currentLng); fetchPrayerTimes(currentLat, currentLng); },
+                        err => { fetchCityName(currentLat, currentLng); calculateQibla(currentLat, currentLng); fetchPrayerTimes(currentLat, currentLng); }
+                ); } else { fetchCityName(currentLat, currentLng); calculateQibla(currentLat, currentLng); fetchPrayerTimes(currentLat, currentLng); }
+            }
+            fetchSurahsList(); fetch99Names();
+        }
+
+        async function fetchCityName(lat, lng) { try { const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`); const data = await res.json(); const name = data.address.city || data.address.town || data.address.suburb || t('settings.location_default'); document.getElementById('location-name').innerText = name; localStorage.setItem('atheen_loc_name', name); } catch (e) { } }
+        async function fetchPrayerTimes(lat, lng) { try { const tuneString = `0,${tuneOffsets.Fajr},0,${tuneOffsets.Dhuhr},${tuneOffsets.Asr},0,${tuneOffsets.Maghrib},${tuneOffsets.Isha},0`; const response = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=3&tune=${tuneString}`); const data = await response.json(); timings = data.data.timings; const gDate = `${data.data.date.gregorian.day} ${data.data.date.gregorian.month.en} ${data.data.date.gregorian.year}`; const hDate = `${data.data.date.hijri.day} ${data.data.date.hijri.month.ar} ${data.data.date.hijri.year}`; document.getElementById('gregorian-date').innerText = gDate; document.getElementById('hijri-date').innerText = hDate; localStorage.setItem('atheen_timings', JSON.stringify(timings)); localStorage.setItem('atheen_date_greg', gDate); localStorage.setItem('atheen_date_hijri', hDate); renderPrayerList(); updateNextPrayer(); updateProgressBar(); setInterval(() => { updateNextPrayer(); updateProgressBar(); }, 60000); } catch (error) {} }
+
+        // --- UPDATE UI PRIERES ---
+        function updateNextPrayer() {
+            if(!timings.Fajr) return;
+            const now = new Date(); let nextPrayer = null, nextPrayerTimeDate = null;
+            for (let p of basePrayers) { const [hours, minutes] = timings[p.id].split(':'); const pTime = new Date(); pTime.setHours(parseInt(hours), parseInt(minutes), 0, 0); if (pTime > now) { nextPrayer = p; nextPrayerTimeDate = pTime; break; } }
+            if (!nextPrayer) { nextPrayer = basePrayers[0]; const [hours, minutes] = timings[nextPrayer.id].split(':'); nextPrayerTimeDate = new Date(); nextPrayerTimeDate.setDate(nextPrayerTimeDate.getDate() + 1); nextPrayerTimeDate.setHours(parseInt(hours), parseInt(minutes), 0, 0); }
+            
+            document.getElementById('next-prayer-name').innerHTML = `${t(`prayers.${nextPrayer.id}`)} <span class="text-4xl ml-3 opacity-70 font-normal">(${nextPrayer.ar})</span>`; 
+            document.getElementById('next-prayer-time').innerText = timings[nextPrayer.id];
+            
+            const diffMs = nextPrayerTimeDate - now; const diffHours = Math.floor((diffMs % 86400000) / 3600000); const diffMins = Math.round(((diffMs % 86400000) % 3600000) / 60000);
+            document.getElementById('countdown').innerText = currentLang === 'en' ? `In ${diffHours}h ${diffMins}m` : currentLang === 'ar' ? `بعد ${diffHours}س ${diffMins}د` : `Dans ${diffHours}h ${diffMins}m`;
+
+            basePrayers.forEach(p => {
+                const el = document.getElementById(`prayer-item-${p.id}`);
+                if(el) {
+                    if(p.id === nextPrayer.id) {
+                        el.classList.add('bg-or/10', 'border-or/30'); el.classList.remove('bg-transparent', 'border-sable', 'dark:border-borderDark');
+                        el.querySelector('.prayer-name').classList.add('text-or', 'font-bold'); el.querySelector('.prayer-name').classList.remove('text-gray-700', 'dark:text-gray-300', 'font-medium');
+                        el.querySelector('.prayer-ar-circle').classList.add('border-or', 'text-or', 'bg-or/10'); el.querySelector('.prayer-ar-circle').classList.remove('border-sable/50', 'dark:border-borderDark/50', 'text-emeraude', 'bg-transparent');
+                        el.querySelector('.prayer-time').classList.add('font-medium', 'text-or'); el.querySelector('.prayer-time').classList.remove('font-light', 'text-gray-500');
+                    } else {
+                        el.classList.remove('bg-or/10', 'border-or/30'); el.classList.add('bg-transparent');
+                        if (p.id !== basePrayers[basePrayers.length-1].id) el.classList.add('border-sable', 'dark:border-borderDark');
+                        el.querySelector('.prayer-name').classList.remove('text-or', 'font-bold'); el.querySelector('.prayer-name').classList.add('text-gray-700', 'dark:text-gray-300', 'font-medium');
+                        el.querySelector('.prayer-ar-circle').classList.remove('border-or', 'text-or', 'bg-or/10'); el.querySelector('.prayer-ar-circle').classList.add('border-sable/50', 'dark:border-borderDark/50', 'text-emeraude', 'bg-transparent');
+                        el.querySelector('.prayer-time').classList.remove('font-medium', 'text-or'); el.querySelector('.prayer-time').classList.add('font-light', 'text-gray-500');
+                    }
+                }
+            });
+        }
+
+        function renderPrayerList() {
+            const listContainer = document.getElementById('prayer-list'); listContainer.innerHTML = '';
+            basePrayers.forEach((prayer, index) => {
+                const isLast = index === basePrayers.length - 1;
+                const item = document.createElement('div');
+                item.className = `flex justify-between items-center px-5 py-2.5 transition-colors duration-500 ${!isLast ? 'border-b border-sable dark:border-borderDark' : ''}`;
+                item.id = `prayer-item-${prayer.id}`;
+                item.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="prayer-ar-circle w-10 h-10 rounded-full border border-sable/60 dark:border-borderDark/60 flex items-center justify-center text-emeraude dark:text-or font-oriental text-sm opacity-90 transition-colors duration-500 shadow-sm bg-transparent">
+                            ${prayer.ar}
+                        </div>
+                        <span class="prayer-name font-medium text-lg text-gray-800 dark:text-gray-200 transition-colors duration-500 tracking-wide">${t(`prayers.${prayer.id}`)}</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="prayer-time text-2xl font-light text-gray-500 dark:text-gray-400 transition-colors duration-500">${timings[prayer.id]}</span>
+                    </div>`;
+                listContainer.appendChild(item);
+            });
+        }
+
+        function updateProgressBar() {
+            if (!timings.Fajr) return;
+            const now = new Date(); let prevPrayerTime = null, nextPrayerTime = null;
+            for (let i = 0; i < basePrayers.length; i++) { const [h, m] = timings[basePrayers[i].id].split(':'); const t = new Date(); t.setHours(parseInt(h), parseInt(m), 0, 0); if (t > now) { nextPrayerTime = t; if (i > 0) { const [ph, pm] = timings[basePrayers[i-1].id].split(':'); prevPrayerTime = new Date(); prevPrayerTime.setHours(parseInt(ph), parseInt(pm), 0, 0); } else { prevPrayerTime = new Date(); prevPrayerTime.setHours(0, 0, 0, 0); } break; } }
+            if (!nextPrayerTime) return; const pct = Math.min(100, Math.max(0, ((now - prevPrayerTime) / (nextPrayerTime - prevPrayerTime)) * 100));
+            const bar = document.getElementById('prayer-progress-bar'); if (bar) bar.style.width = pct + '%';
+        }
+
+        // --- CORAN ---
+        let currentSurahAudio = []; const audioPlayer = document.getElementById('quran-audio'); const playIcon = document.getElementById('play-icon');
+        function toArabizi(text) { if (!text) return ''; let s = text.replace(/kh/gi, '5').replace(/q/gi, '9').replace(/['‘`’]a/g, '3a').replace(/['‘`’]i/g, '3i').replace(/['‘`’]u/g, '3u').replace(/['‘`’]/g, '3'); return s.replace(/Rahmaan/gi, 'Ra7maan').replace(/Raheem/gi, 'Ra7eem').replace(/hamdu/gi, '7amdu').replace(/Ahad/gi, 'A7ad').replace(/Wa(h|7)id/gi, 'Wa7id').replace(/Haqq/gi, '7a99'); }
+
+        async function fetchSurahsList() {
+            try {
+                const cachedList = localStorage.getItem('atheen_surahs'); let data = cachedList ? JSON.parse(cachedList) : null;
+                if(!data) { const response = await fetch('https://api.alquran.cloud/v1/surah'); data = await response.json(); localStorage.setItem('atheen_surahs', JSON.stringify(data)); }
+                const wrapper = document.createElement('div'); wrapper.className = 'pb-6 space-y-3';
+                data.data.forEach(surah => {
+                    const arabiziName = toArabizi(surah.englishName); const item = document.createElement('button');
+                    item.className = 'w-full flex justify-between items-center p-5 rounded-2xl bg-white dark:bg-charcoal border border-sable dark:border-borderDark shadow-sm active:bg-gray-50 dark:active:bg-deepCharcoal transition-colors duration-300 text-left';
+                    item.onclick = () => openSurah(surah.number, arabiziName, surah.name);
+                    item.innerHTML = `
+                        <div class="flex items-center space-x-5">
+                            <div class="w-10 h-10 shrink-0 rounded-lg border border-sable dark:border-borderDark flex items-center justify-center text-xs font-semibold text-gray-400">${surah.number}</div>
+                            <div>
+                                <h3 class="font-medium text-gray-800 dark:text-gray-200 text-base">${arabiziName}</h3>
+                                <p class="text-[11px] text-gray-500 mt-1 uppercase tracking-widest">${surah.revelationType} • ${surah.numberOfAyahs} V</p>
+                            </div>
+                        </div>
+                        <div class="font-oriental text-2xl text-emeraude dark:text-or">${surah.name}</div>
+                    `;
+                    wrapper.appendChild(item);
+                });
+                const listContainer = document.getElementById('surah-list'); listContainer.innerHTML = ''; listContainer.appendChild(wrapper);
+            } catch (error) {}
+        }
+
+        async function openSurah(number, nameArabizi, nameAr) {
+            localStorage.setItem('atheen_last_surah', JSON.stringify({ number, nameFr: nameArabizi, nameAr }));
+            updateKhatmCard();
+
+            document.getElementById('surah-reader').classList.remove('hidden'); document.getElementById('surah-reader').classList.add('flex');
+            document.getElementById('reader-title-ar').innerText = nameAr; document.getElementById('reader-title-fr').innerText = nameArabizi;
+            const contentContainer = document.getElementById('reader-content'); contentContainer.innerHTML = `<div class="text-center text-gray-400 text-base mt-12 animate-pulse font-light">${t('quran.loading_surahs')}</div>`;
+            audioPlayer.pause(); document.getElementById('audio-controller').classList.add('hidden');
+            try {
+                let transEdition = currentLang === 'en' ? 'en.sahih' : 'fr.hamidullah';
+                const response = await fetch(`https://api.alquran.cloud/v1/surah/${number}/editions/${selectedReciter},en.transliteration,${transEdition}`);
+                cachedQuranData = await response.json(); renderQuranContent(number); if (currentSurahAudio.length > 0) setupAudioPlayer();
+            } catch (error) { contentContainer.innerHTML = '<p class="text-gray-400 text-center text-base font-light">Contenu inaccessible hors-ligne.</p>'; }
+        }
+
+        function changeFontSize(delta) { quranFontSize = Math.max(24, Math.min(60, quranFontSize + delta)); document.querySelectorAll('.quran-text').forEach(el => el.style.fontSize = `${quranFontSize}px`); }
+
+        function setTranslation(mode) {
+            quranDisplayMode = mode;
+            if(mode === 'fr') {
+                document.getElementById('btn-trans-fr').className = "text-emeraude dark:text-or pb-1.5 border-b-2 border-emeraude dark:border-or transition-all duration-300";
+                document.getElementById('btn-trans-ph').className = "text-gray-500 pb-1.5 border-b-2 border-transparent transition-all duration-300";
+            } else {
+                document.getElementById('btn-trans-ph').className = "text-emeraude dark:text-or pb-1.5 border-b-2 border-emeraude dark:border-or transition-all duration-300";
+                document.getElementById('btn-trans-fr').className = "text-gray-500 pb-1.5 border-b-2 border-transparent transition-all duration-300";
+            }
+            if(cachedQuranData) renderQuranContent(cachedQuranData.data[0].number);
+        }
+
+        function renderQuranContent(surahNumber) {
+            const contentContainer = document.getElementById('reader-content'); contentContainer.innerHTML = ''; currentSurahAudio = [];
+            const arAyahs = cachedQuranData.data[0].ayahs; const trAyahs = cachedQuranData.data[1].ayahs; const frAyahs = cachedQuranData.data[2].ayahs;
+
+            if (surahNumber !== 1 && surahNumber !== 9) {
+                const basmalah = document.createElement('div'); basmalah.className = 'text-center font-uthmani text-3xl text-emeraude dark:text-or mb-10 border-b border-sable dark:border-borderDark pb-8';
+                basmalah.innerHTML = `بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ<br><span class="text-[11px] font-sans font-medium tracking-widest uppercase text-gray-500 mt-4 block">${t('quran.bismillah')}</span>`;
+                contentContainer.appendChild(basmalah);
+            }
+
+            arAyahs.forEach((ayah, index) => {
+                let arText = ayah.text; let subText = quranDisplayMode === 'fr' ? frAyahs[index].text : toArabizi(trAyahs[index].text);
+                if(surahNumber !== 1 && index === 0 && arText.startsWith('بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ')) arText = arText.replace('بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ', '');
+                
+                const endSymbol = `<span class="inline-flex items-center justify-center mx-2.5 w-10 h-10 rounded-full border border-sable dark:border-borderDark text-gray-500 text-xs font-sans">${ayah.numberInSurah}</span>`;
+                const verseBlock = document.createElement('div'); verseBlock.className = 'mb-10 border-b border-sable/50 dark:border-borderDark/50 pb-8';
+                verseBlock.innerHTML = `
+                    <div class="text-right quran-text font-uthmani text-gray-800 dark:text-gray-200 leading-[4rem] mb-6" style="font-size:${quranFontSize}px">
+                        ${arText} ${endSymbol}
+                    </div>
+                    <div class="text-left font-sans font-light text-gray-600 dark:text-gray-400 text-base leading-relaxed pr-8">
+                        ${subText}
+                    </div>`;
+                contentContainer.appendChild(verseBlock);
+                if(ayah.audio) currentSurahAudio.push(ayah.audio);
+            });
+        }
+
+        function closeSurah() { document.getElementById('surah-reader').classList.add('hidden'); document.getElementById('surah-reader').classList.remove('flex'); audioPlayer.pause(); }
+
+        // Audio Player with Loading State
+        function setupAudioPlayer() {
+            document.getElementById('audio-controller').classList.remove('hidden'); currentAyahIndex = 0; audioPlayer.src = currentSurahAudio[currentAyahIndex];
+            
+            audioPlayer.addEventListener('waiting', () => { 
+                playIcon.classList.replace('fa-pause', 'fa-circle-play');
+                playIcon.classList.add('audio-loading');
+                document.getElementById('audio-loading-text').classList.replace('opacity-0', 'opacity-100');
+            });
+            audioPlayer.addEventListener('playing', () => { 
+                playIcon.classList.replace('fa-circle-play', 'fa-pause');
+                playIcon.classList.remove('audio-loading');
+                document.getElementById('audio-loading-text').classList.replace('opacity-100', 'opacity-0');
+            });
+
+            audioPlayer.onended = () => { currentAyahIndex++; if (currentAyahIndex < currentSurahAudio.length) { audioPlayer.src = currentSurahAudio[currentAyahIndex]; audioPlayer.play(); } else { playIcon.classList.replace('fa-pause', 'fa-circle-play'); currentAyahIndex = 0; audioPlayer.src = currentSurahAudio[0]; } };
+            audioPlayer.ontimeupdate = () => { document.getElementById('audio-progress').style.width = `${((currentAyahIndex + (audioPlayer.currentTime / audioPlayer.duration || 0)) / currentSurahAudio.length) * 100}%`; document.getElementById('audio-time').innerText = `${currentAyahIndex + 1} / ${currentSurahAudio.length}`; };
+        }
+        document.getElementById('play-pause-btn').onclick = () => { if (audioPlayer.paused) { audioPlayer.play(); playIcon.classList.replace('fa-circle-play', 'fa-pause'); } else { audioPlayer.pause(); playIcon.classList.replace('fa-pause', 'fa-circle-play'); } };
+        document.getElementById('stop-btn').onclick = () => { audioPlayer.pause(); audioPlayer.currentTime = 0; currentAyahIndex = 0; audioPlayer.src = currentSurahAudio[0]; playIcon.classList.replace('fa-pause', 'fa-circle-play'); document.getElementById('audio-progress').style.width = '0%'; };
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabId) {
+            ['home', 'quran', 'tasbih', 'qibla', 'learn'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${id}`); const icon = btn.querySelector('.nav-icon'); const text = btn.querySelector('.nav-text');
+                btn.classList.remove('text-emeraude', 'dark:text-or'); btn.classList.add('text-gray-400');
+                text.classList.remove('opacity-100'); text.classList.add('opacity-0');
+                icon.classList.remove('scale-110');
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabId}`); const activeIcon = activeBtn.querySelector('.nav-icon'); const activeText = activeBtn.querySelector('.nav-text');
+            activeBtn.classList.remove('text-gray-400'); activeBtn.classList.add('text-emeraude', 'dark:text-or');
+            activeText.classList.remove('opacity-0'); activeText.classList.add('opacity-100');
+            activeIcon.classList.add('scale-110');
+            if (tabId !== 'quran') closeSurah(); if (tabId === 'learn') initYouTubePlayer();
+        }
+
+        // --- QIBLA (Perfect Alignment Feature) ---
+        let currentCompassHeading = 0;
+        let qiblaAngle = 0;
+        let isAligned = false;
+
+        function calculateQibla(lat, lng) { 
+            const toRad = d => d * Math.PI / 180; 
+            const y = Math.sin(toRad(39.826206) - toRad(lng)) * Math.cos(toRad(21.422487)); 
+            const x = Math.cos(toRad(lat)) * Math.sin(toRad(21.422487)) - Math.sin(toRad(lat)) * Math.cos(toRad(21.422487)) * Math.cos(toRad(39.826206) - toRad(lng)); 
+            qiblaAngle = ((d => d * 180 / Math.PI)(Math.atan2(y, x)) + 360) % 360;
+            document.getElementById('qibla-pointer').style.transform = `rotate(${qiblaAngle}deg)`; 
+        }
+        
+        document.getElementById('start-compass-btn').addEventListener('click', async (e) => { 
+            const btn = e.currentTarget; 
+            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) { 
+                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') { 
+                    try { const perm = await DeviceOrientationEvent.requestPermission(); if (perm === 'granted') { btn.classList.add('hidden'); window.addEventListener('deviceorientation', handleOrientation); } } catch(err) {} 
+                } else { btn.classList.add('hidden'); window.addEventListener('deviceorientationabsolute', handleOrientation); window.addEventListener('deviceorientation', handleOrientation); } 
+            } 
+        });
+
+        function handleOrientation(e) { 
+            let heading = e.webkitCompassHeading || (e.alpha !== null ? 360 - e.alpha : null); 
+            if (heading !== null) {
+                let diff = heading - currentCompassHeading;
+                if (diff > 180) diff -= 360;
+                if (diff < -180) diff += 360;
+                currentCompassHeading += diff * 0.15; 
+                if (currentCompassHeading < 0) currentCompassHeading += 360;
+                if (currentCompassHeading >= 360) currentCompassHeading -= 360;
+                
+                document.getElementById('compass-ring').style.transform = `rotate(${-currentCompassHeading}deg)`; 
+
+                let relativeAngle = Math.abs((currentCompassHeading - qiblaAngle + 360) % 360);
+                if (relativeAngle > 180) relativeAngle = 360 - relativeAngle;
+
+                if (relativeAngle < 3) {
+                    if (!isAligned) {
+                        isAligned = true;
+                        if (navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 80]);
+                        document.getElementById('qibla-halo').classList.add('active');
+                        document.getElementById('qibla-aim-line').classList.add('qibla-aligned-line', 'h-8');
+                        document.getElementById('qibla-aim-line').classList.remove('bg-sable', 'dark:bg-borderDark', 'h-6');
+                        document.getElementById('qibla-aligned-status').classList.replace('opacity-0', 'opacity-100');
+                        document.getElementById('qibla-aligned-status').classList.replace('translate-y-3', 'translate-y-0');
+                        document.getElementById('qibla-center-dot').classList.replace('bg-gray-500', 'bg-orGlow');
+                        document.getElementById('qibla-center-dot').classList.replace('bg-gray-400', 'bg-orGlow');
+                    }
+                } else {
+                    if (isAligned) {
+                        isAligned = false;
+                        document.getElementById('qibla-halo').classList.remove('active');
+                        document.getElementById('qibla-aim-line').classList.remove('qibla-aligned-line', 'h-8');
+                        document.getElementById('qibla-aim-line').classList.add('bg-sable', 'dark:bg-borderDark', 'h-6');
+                        document.getElementById('qibla-aligned-status').classList.replace('opacity-100', 'opacity-0');
+                        document.getElementById('qibla-aligned-status').classList.replace('translate-y-0', 'translate-y-3');
+                        document.getElementById('qibla-center-dot').classList.replace('bg-orGlow', 'bg-gray-400');
+                        document.getElementById('qibla-center-dot').classList.replace('bg-orGlow', 'bg-gray-500');
+                    }
+                }
+            } 
+        }
+
+        // --- YOUTUBE ---
+        let ytPlayer = null; let ytPlayerReady = false; let pendingVideoId = null;
+        
+        function createYTPlayer() {
+            ytPlayer = new YT.Player('youtube-player', { 
+                height: '100%', width: '100%', videoId: pendingVideoId || 'RnHkb5bt6XU', 
+                playerVars: { playsinline: 1, rel: 0, modestbranding: 1 }, 
+                events: { 
+                    onReady: function() { 
+                        ytPlayerReady = true; 
+                        if (pendingVideoId) { ytPlayer.loadVideoById(pendingVideoId); pendingVideoId = null; } 
+                    } 
+                } 
+            }); 
+        }
+
+        let ytInitialized = false; 
+        function initYouTubePlayer() { 
+            if (ytInitialized) return;
+            ytInitialized = true; 
+            if (typeof YT !== 'undefined' && YT.Player) {
+                createYTPlayer();
+            } else {
+                window.onYouTubeIframeAPIReady = createYTPlayer;
+                const tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                const firstScriptTag = document.getElementsByTagName('script')[0];
+                firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+            }
+        }
+        
+        function selectLearnPrayer(name, videoId) {
+            basePrayers.forEach(p => {
+                const key = p.id;
+                const btn = document.getElementById(`learn-btn-${key}`);
+                if (key === name) { btn.className = 'learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-emeraude dark:bg-ivoire text-white dark:text-deepCharcoal font-semibold'; } 
+                else { btn.className = 'learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium'; }
+            });
+            const pAr = basePrayers.find(p => p.id === name).ar;
+            document.getElementById('learn-prayer-title').innerHTML = `${t(`prayers.${name}`)} <span class="font-oriental text-or ml-2 opacity-80">(${pAr})</span>`; 
+            
+            let rakatInfo = t(`learn.rakat_${name.toLowerCase()}`);
+            document.getElementById('learn-rakat-info').innerHTML = rakatInfo;
+            
+            pendingVideoId = videoId;
+            if (ytPlayerReady && ytPlayer && ytPlayer.loadVideoById) {
+                ytPlayer.loadVideoById(videoId); 
+            }
+        }
+
+        // --- 99 NOMS (Collapsible) ---
+        function toggle99Names() {
+            const container = document.getElementById('names-container');
+            const chevron = document.getElementById('names-chevron');
+            if (container.classList.contains('hidden')) { container.classList.remove('hidden'); chevron.style.transform = 'rotate(180deg)'; } 
+            else { container.classList.add('hidden'); chevron.style.transform = 'rotate(0deg)'; }
+        }
+
+        async function fetch99Names() {
+            try {
+                const cachedNames = localStorage.getItem('atheen_99names'); let data = cachedNames ? JSON.parse(cachedNames) : null;
+                if(!data) { const response = await fetch('https://api.aladhan.com/v1/asmaAlHusna'); data = await response.json(); localStorage.setItem('atheen_99names', JSON.stringify(data)); }
+                const grid = document.getElementById('names-grid'); grid.innerHTML = '';
+                data.data.forEach(nom => {
+                    const card = document.createElement('div'); card.className = "bg-white dark:bg-charcoal border border-sable dark:border-borderDark rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-sm";
+                    card.innerHTML = `
+                        <span class="font-oriental text-2xl text-emeraude dark:text-or mb-2">${nom.name}</span>
+                        <span class="text-[11px] font-semibold text-gray-800 dark:text-gray-200 uppercase tracking-widest">${nom.transliteration}</span>
+                        <span class="text-[11px] text-gray-500 mt-1.5 leading-relaxed font-light uppercase tracking-wide">${nom.en.meaning}</span>
+                    `; grid.appendChild(card);
+                });
+            } catch (error) { document.getElementById('names-grid').innerHTML = '<p class="text-center text-gray-400 text-sm col-span-2 font-light">Hors-ligne.</p>'; }
+        }
+
+        // --- TIPS ---
+        let currentTip = 0;
+        function renderTip(index) {
+            const tipsArray = translations.tips || translationsData['fr'].tips;
+            if(!tipsArray || tipsArray.length === 0) return;
+            const tText = tipsArray[index]; const textEl = document.getElementById('tip-text');
+            textEl.classList.remove('tip-enter'); void textEl.offsetWidth; 
+            textEl.innerHTML = tText; textEl.classList.add('tip-enter');
+            const dotsEl = document.getElementById('tip-dots'); dotsEl.innerHTML = '';
+            tipsArray.forEach((_, i) => {
+                const d = document.createElement('div'); d.className = `w-1.5 h-1.5 rounded-full transition-all duration-500 ${i === index ? 'bg-or w-4' : 'bg-sable dark:bg-borderDark'}`;
+                d.onclick = () => { currentTip = i; renderTip(i); }; dotsEl.appendChild(d);
+            });
+        }
+        function initTips() { renderTip(0); setInterval(() => { const tipsArray = translations.tips || translationsData['fr'].tips; currentTip = (currentTip + 1) % tipsArray.length; renderTip(currentTip); }, 8000); }
+
+        // --- SERVICE WORKER ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(reg => console.log('SW activé.')).catch(err => console.warn('SW:', err));
+            });
+        }
+
+        initApp(); initTips();
+    </script>
+</body>
+</html>
