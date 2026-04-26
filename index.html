@@ -237,6 +237,14 @@
                 display: none !important;
             }
         }
+
+        /* ===== ARABIC INLINE BIDI ISOLATION ===== */
+        /* Prevents Arabic glyphs from being reversed/garbled when embedded in LTR context */
+        .ar-label {
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'Amiri', serif;
+        }
     </style>
 </head>
 <body class="text-textMain dark:text-gray-300 antialiased font-light">
@@ -258,14 +266,14 @@
         <div class="absolute inset-0 bg-pattern pointer-events-none z-0"></div>
         
         <!-- HEADER -->
-        <div class="pt-10 pb-4 px-6 flex justify-between items-center z-20 relative shrink-0">
-            <div class="flex items-center space-x-2.5">
-                <span class="font-brand italic text-2xl tracking-wide text-gray-900 dark:text-ivoire">Atheen.</span>
+        <div class="pt-10 pb-4 px-6 flex justify-between items-center z-20 relative shrink-0 gap-3">
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <span class="font-brand italic text-2xl tracking-wide text-gray-900 dark:text-ivoire shrink-0">Atheen.</span>
             </div>
-            <div class="flex items-center space-x-4 text-gray-400 text-xs">
-                <div class="flex items-center space-x-1.5 opacity-80">
-                    <i class="fa-solid fa-location-dot text-[9px] text-or"></i>
-                    <span id="location-name" data-i18n="settings.location_default" class="uppercase tracking-widest text-[9px] font-medium">Position...</span>
+            <div class="flex items-center space-x-3 text-gray-400 text-xs shrink-0">
+                <div class="flex items-center space-x-1.5 opacity-80 min-w-0">
+                    <i class="fa-solid fa-location-dot text-[9px] text-or shrink-0"></i>
+                    <span id="location-name" data-i18n="settings.location_default" class="uppercase tracking-widest text-[9px] font-medium max-w-[90px] truncate block">Position...</span>
                 </div>
                 <button onclick="toggleDarkMode()" class="text-gray-400 hover:text-or transition-colors active:scale-95 duration-300">
                     <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
@@ -291,16 +299,19 @@
                         <p class="text-[10px] font-medium text-white/70 uppercase tracking-[0.2em] flex items-center space-x-2">
                             <span class="w-1.5 h-1.5 bg-orGlow rounded-full animate-pulse shadow-[0_0_8px_rgba(229,200,153,0.8)]"></span>
                             <span data-i18n="home.current_prayer">Prière Actuelle</span>
-                            <span class="font-oriental text-[10px] opacity-80 ml-1">(الصلاة الحالية)</span>
+                            <span dir="rtl" lang="ar" class="ar-label font-oriental text-[10px] opacity-80 ml-1">(الصلاة الحالية)</span>
                         </p>
                         <div class="bg-black/20 backdrop-blur-sm rounded px-2.5 py-1 border border-white/10">
                             <p id="countdown" data-i18n="home.calculating" class="text-[10px] tracking-widest uppercase text-orGlow font-medium">Calcul...</p>
                         </div>
                     </div>
 
-                    <div class="flex justify-between items-baseline relative z-10 mt-1">
-                        <h2 id="next-prayer-name" class="text-5xl font-oriental text-or font-bold tracking-tight drop-shadow-md flex items-baseline">...</h2>
-                        <p id="next-prayer-time" class="text-5xl font-light text-white tracking-tight drop-shadow-md">--:--</p>
+                    <div class="flex justify-between items-end relative z-10 mt-1 gap-2">
+                        <div class="min-w-0">
+                            <h2 id="next-prayer-name" class="text-5xl font-oriental text-or font-bold tracking-tight drop-shadow-md leading-none">...</h2>
+                            <p id="next-prayer-ar" dir="rtl" lang="ar" class="ar-label font-oriental text-lg text-or/70 mt-1.5 leading-none opacity-75">...</p>
+                        </div>
+                        <p id="next-prayer-time" class="text-5xl font-light text-white tracking-tight drop-shadow-md shrink-0">--:--</p>
                     </div>
 
                     <div class="mt-4 h-[3px] bg-black/40 overflow-hidden relative z-10 rounded-full shadow-inner">
@@ -344,7 +355,7 @@
         <div id="view-quran" class="flex-1 min-h-0 hidden flex flex-col relative z-10 view-enter">
             <div class="pb-4 px-6 z-10 flex items-center justify-between border-b border-sable dark:border-borderDark shrink-0">
                 <h2 class="font-oriental text-2xl text-emeraude dark:text-ivoire flex items-baseline">
-                    <span data-i18n="quran.title">Le Saint Coran</span> <span class="text-lg ml-2 text-or opacity-80">(القرآن الكريم)</span>
+                    <span data-i18n="quran.title">Le Saint Coran</span> <span dir="rtl" lang="ar" class="ar-label text-lg ml-2 text-or opacity-80">(القرآن الكريم)</span>
                 </h2>
                 <i class="fa-solid fa-book-open text-or opacity-80"></i>
             </div>
@@ -434,7 +445,7 @@
             <!-- Header compact -->
             <div class="px-6 pt-5 pb-4 shrink-0 flex justify-between items-center relative z-10">
                 <h2 class="font-oriental text-3xl text-emeraude dark:text-ivoire flex items-baseline">
-                    <span data-i18n="tasbih.title">Dhikr</span> <span class="text-xl ml-2 text-or opacity-70">(ذكر)</span>
+                    <span data-i18n="tasbih.title">Dhikr</span> <span dir="rtl" lang="ar" class="ar-label text-xl ml-2 text-or opacity-70">(ذكر)</span>
                 </h2>
                 <button id="toggle-sound-btn" onclick="toggleTasbihSound()" class="w-10 h-10 rounded-full border border-sable dark:border-borderDark flex items-center justify-center text-gray-500 active:bg-gray-100 dark:active:bg-charcoal transition-colors duration-300 shadow-sm">
                     <i id="tasbih-sound-icon" class="fa-solid fa-volume-high text-sm"></i>
@@ -515,7 +526,7 @@
         <!-- ===== VUE 4 : QIBLA ===== -->
         <div id="view-qibla" class="flex-1 min-h-0 hidden flex flex-col items-center justify-center pb-8 px-6 relative z-10 view-enter">
             <h2 class="font-oriental text-4xl text-emeraude dark:text-ivoire mb-3 flex items-baseline">
-                <span data-i18n="qibla.title">Qibla</span> <span class="text-3xl ml-3 text-or opacity-80">(القبلة)</span>
+                <span data-i18n="qibla.title">Qibla</span> <span dir="rtl" lang="ar" class="ar-label text-3xl ml-3 text-or opacity-80">(القبلة)</span>
             </h2>
             <p id="qibla-info" data-i18n="qibla.align" class="text-gray-500 text-xs uppercase tracking-[0.2em] mb-14 text-center transition-colors duration-500 font-medium">Orientez votre appareil pour aligner la boussole avec la ligne dorée</p>
             
@@ -558,7 +569,7 @@
         <div id="view-learn" class="flex-1 min-h-0 hidden flex flex-col relative z-10 view-enter">
             <div class="pb-5 px-6 z-10 flex items-center justify-between border-b border-sable dark:border-borderDark shrink-0">
                 <h2 class="font-oriental text-3xl text-emeraude dark:text-ivoire flex items-baseline">
-                    <span data-i18n="learn.title">Apprentissage</span> <span class="text-2xl ml-2 text-or opacity-80">(العلم)</span>
+                    <span data-i18n="learn.title">Apprentissage</span> <span dir="rtl" lang="ar" class="ar-label text-2xl ml-2 text-or opacity-80">(العلم)</span>
                 </h2>
                 <i class="fa-solid fa-graduation-cap text-xl text-or opacity-80"></i>
             </div>
@@ -578,7 +589,7 @@
                     </div>
                     <div class="bg-white dark:bg-charcoal rounded-2xl border border-sable dark:border-borderDark p-6 shadow-sm">
                         <h3 id="learn-prayer-title" class="font-oriental text-2xl text-emeraude dark:text-or mb-2 flex items-baseline">
-                            Fajr <span class="font-oriental text-or ml-2 opacity-80">(الفجر)</span>
+                            Fajr <span dir="rtl" lang="ar" class="ar-label font-oriental text-or ml-2 opacity-80">(الفجر)</span>
                         </h3>
                         <p id="learn-rakat-info" class="text-gray-600 dark:text-gray-400 text-base leading-relaxed font-light">
                             La prière de l'aube (<strong>Fajr</strong>) comporte <strong>2 Rak'at</strong> obligatoires (Fard). Il est fortement recommandé (Sunnah) d'accomplir 2 Rak'at avant celles-ci.
@@ -697,6 +708,7 @@
                     <span data-i18n="nav.learn" class="text-[10px] uppercase tracking-widest font-semibold opacity-0 nav-text transition-opacity duration-300">Apprendre</span>
                 </button>
             </div>
+            <p class="text-center text-[8px] text-gray-300 dark:text-gray-700 tracking-widest pb-1 select-none">dev by da caravaggio</p>
         </nav>
     </div>
 
@@ -888,8 +900,8 @@
         function updateAdhkarUI() {
             const adhkarDB = {
                 standard: { text: "SubhanAllah · Alhamdulillah · Allahu Akbar", target: 33 },
-                morning: { text: "SubhanAllahi wa bihamdihi <span class='font-oriental text-xl ml-2 text-or opacity-80'>(سبحان الله وبحمده)</span>", target: 100 },
-                evening: { text: "Astaghfirullah <span class='font-oriental text-xl ml-2 text-or opacity-80'>(أستغفر الله)</span>", target: 100 }
+                morning: { text: "SubhanAllahi wa bihamdihi <span dir='rtl' lang='ar' class='ar-label font-oriental text-xl ml-2 text-or opacity-80'>(سبحان الله وبحمده)</span>", target: 100 },
+                evening: { text: "Astaghfirullah <span dir='rtl' lang='ar' class='ar-label font-oriental text-xl ml-2 text-or opacity-80'>(أستغفر الله)</span>", target: 100 }
             };
             const data = adhkarDB[currentAdhkarMode];
             const textEl = document.getElementById('adhkar-text');
@@ -974,7 +986,7 @@
             const tracker = document.getElementById('khatm-tracker');
             if (lastSurah && lastSurah.number) {
                 tracker.classList.remove('hidden');
-                document.getElementById('resume-surah-name').innerHTML = `${lastSurah.nameFr} <span class="font-oriental text-base ml-1.5 opacity-70">(${lastSurah.nameAr})</span>`;
+                document.getElementById('resume-surah-name').innerHTML = `${lastSurah.nameFr} <span dir="rtl" lang="ar" class="ar-label font-oriental text-base ml-1.5 opacity-70">(${lastSurah.nameAr})</span>`;
             } else {
                 tracker.classList.add('hidden');
             }
@@ -996,7 +1008,7 @@
                 const isLast = index === basePrayers.length - 1;
                 const row = document.createElement('div'); row.className = `flex justify-between items-center p-4 ${!isLast ? 'border-b border-sable dark:border-borderDark' : ''}`;
                 row.innerHTML = `
-                    <span class="font-medium text-gray-700 dark:text-gray-300 text-base flex items-center">${t(`prayers.${p.id}`)} <span class="font-oriental text-lg ml-2 opacity-60">(${p.ar})</span></span>
+                    <span class="font-medium text-gray-700 dark:text-gray-300 text-base flex items-center">${t(`prayers.${p.id}`)} <span dir="rtl" lang="ar" class="ar-label font-oriental text-lg ml-2 opacity-60">(${p.ar})</span></span>
                     <div class="flex items-center space-x-5">
                         <button onclick="changeOffset('${p.id}', -1)" class="w-10 h-10 rounded-lg border border-sable dark:border-borderDark text-gray-400 flex items-center justify-center active:bg-gray-100 dark:active:bg-deepCharcoal transition-colors"><i class="fa-solid fa-minus text-sm"></i></button>
                         <span id="offset-${p.id}" class="w-8 text-center font-light text-xl text-emeraude dark:text-or">${tuneOffsets[p.id] > 0 ? '+'+tuneOffsets[p.id] : tuneOffsets[p.id]}</span>
@@ -1077,7 +1089,8 @@
             for (let p of basePrayers) { const [hours, minutes] = timings[p.id].split(':'); const pTime = new Date(); pTime.setHours(parseInt(hours), parseInt(minutes), 0, 0); if (pTime > now) { nextPrayer = p; nextPrayerTimeDate = pTime; break; } }
             if (!nextPrayer) { nextPrayer = basePrayers[0]; const [hours, minutes] = timings[nextPrayer.id].split(':'); nextPrayerTimeDate = new Date(); nextPrayerTimeDate.setDate(nextPrayerTimeDate.getDate() + 1); nextPrayerTimeDate.setHours(parseInt(hours), parseInt(minutes), 0, 0); }
             
-            document.getElementById('next-prayer-name').innerHTML = `${t(`prayers.${nextPrayer.id}`)} <span class="text-4xl ml-3 opacity-70 font-normal">(${nextPrayer.ar})</span>`; 
+            document.getElementById('next-prayer-name').textContent = t(`prayers.${nextPrayer.id}`);
+            document.getElementById('next-prayer-ar').textContent = `(${nextPrayer.ar})`;
             document.getElementById('next-prayer-time').innerText = timings[nextPrayer.id];
             
             const diffMs = nextPrayerTimeDate - now; const diffHours = Math.floor((diffMs % 86400000) / 3600000); const diffMins = Math.round(((diffMs % 86400000) % 3600000) / 60000);
@@ -1111,7 +1124,7 @@
                 item.id = `prayer-item-${prayer.id}`;
                 item.innerHTML = `
                     <div class="flex items-center space-x-3">
-                        <div class="prayer-ar-circle w-10 h-10 rounded-full border border-sable/60 dark:border-borderDark/60 flex items-center justify-center text-emeraude dark:text-or font-oriental text-sm opacity-90 transition-colors duration-500 shadow-sm bg-transparent">
+                        <div class="prayer-ar-circle w-10 h-10 rounded-full border border-sable/60 dark:border-borderDark/60 flex items-center justify-center text-emeraude dark:text-or font-oriental text-sm opacity-90 transition-colors duration-500 shadow-sm bg-transparent" dir="rtl" lang="ar">
                             ${prayer.ar}
                         </div>
                         <span class="prayer-name font-medium text-lg text-gray-800 dark:text-gray-200 transition-colors duration-500 tracking-wide">${t(`prayers.${prayer.id}`)}</span>
@@ -1133,7 +1146,28 @@
 
         // --- CORAN ---
         let currentSurahAudio = []; const audioPlayer = document.getElementById('quran-audio'); const playIcon = document.getElementById('play-icon');
-        function toArabizi(text) { if (!text) return ''; let s = text.replace(/kh/gi, '5').replace(/q/gi, '9').replace(/['‘`’]a/g, '3a').replace(/['‘`’]i/g, '3i').replace(/['‘`’]u/g, '3u').replace(/['‘`’]/g, '3'); return s.replace(/Rahmaan/gi, 'Ra7maan').replace(/Raheem/gi, 'Ra7eem').replace(/hamdu/gi, '7amdu').replace(/Ahad/gi, 'A7ad').replace(/Wa(h|7)id/gi, 'Wa7id').replace(/Haqq/gi, '7a99'); }
+        function toArabizi(text) {
+            if (!text) return '';
+            let s = text
+                .replace(/kh/gi, '5')
+                .replace(/q/gi, '9')
+                .replace(/['‘`’]a/g, '3a')
+                .replace(/['‘`’]i/g, '3i')
+                .replace(/['‘`’]u/g, '3u')
+                .replace(/['‘`’]/g, '3')
+                .replace(/Rahmaan/gi, 'Ra7maan')
+                .replace(/Rahman/gi, 'Ra7man')
+                .replace(/Raheem/gi, 'Ra7eem')
+                .replace(/Rahim/gi, 'Ra7im')
+                .replace(/hamdu/gi, '7amdu')
+                .replace(/Hamid/gi, '7amid')
+                .replace(/Ahad/gi, 'A7ad')
+                .replace(/Wa(?:h|7)id/gi, 'Wa7id')
+                .replace(/Haqq/gi, '7a99')
+                .replace(/Hasan/gi, '7asan')
+                .replace(/(?<![a-z])h(?=[aeiou])/g, '7');
+            return s;
+        }
 
         async function fetchSurahsList() {
             try {
@@ -1360,7 +1394,7 @@
                 else { btn.className = 'learn-pill px-5 py-3 rounded-xl text-[11px] uppercase tracking-widest transition-all duration-300 bg-white dark:bg-charcoal border border-sable dark:border-borderDark text-gray-600 font-medium'; }
             });
             const pAr = basePrayers.find(p => p.id === name).ar;
-            document.getElementById('learn-prayer-title').innerHTML = `${t(`prayers.${name}`)} <span class="font-oriental text-or ml-2 opacity-80">(${pAr})</span>`; 
+            document.getElementById('learn-prayer-title').innerHTML = `${t(`prayers.${name}`)} <span dir="rtl" lang="ar" class="ar-label font-oriental text-or ml-2 opacity-80">(${pAr})</span>`;
             
             let rakatInfo = t(`learn.rakat_${name.toLowerCase()}`);
             document.getElementById('learn-rakat-info').innerHTML = rakatInfo;
